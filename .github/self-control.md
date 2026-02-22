@@ -33,6 +33,31 @@ four of them release caches on `main`.
   run, and v0.4.1 needed five attempts over 2h25m because the download
   answered 504, although the tools module pins the same v2.18.2.
 
+### Milestones (redesigned on 2026-11-24)
+
+The milestones now name what a user gets: M1–M3 are closed after the fact by
+what v0.1.0–v0.4.0 shipped, M4 and M5 are ahead
+([IDX-P1](roadmap/IDX-P1.md)).
+
+- [ ] **At the next roadmap review, before v0.5.0**: the closed milestones
+  helped, not only shipped. Proof: a Telegram conversation was exported and
+  used without copying messages by hand ([IDX-M1](roadmap/IDX-M1.md)); a
+  channel or person note was filled from `fetch peer` without copying profile
+  fields ([IDX-M2](roadmap/IDX-M2.md)); notes saved from posts still show their
+  photographs ([IDX-M3](roadmap/IDX-M3.md)). If one fails, file an issue on
+  what got in the way.
+- [ ] **Owner's decision**: criterion 3 of [IDX-8](issues/IDX-8.md) (#109) is
+  false as written: an invite Telegram lets the account temporarily peek into
+  gives a full card to a non-member, as the v0.2.0 guide says. Reword it to
+  the shipped behaviour and tick it, or keep it open. Proven when `roadmap` no
+  longer reports IDX-8.
+- [ ] **Owner's decision, before [IDX-10](issues/IDX-10.md) (#128) starts**:
+  whether the agent skill's note recipe renders formatting entities. If it
+  does, that is a second task of [IDX-M4](roadmap/IDX-M4.md), and its done when
+  names the note.
+- [ ] **Owner's decision**: the title of the board, "Telegram integration", now
+  that [IDX-M5](roadmap/IDX-M5.md) is the vault index.
+
 ### Tools
 
 - [ ] **When `golang.org/x/crypto` tags a release after v0.58.0**: bump it in
@@ -47,11 +72,20 @@ four of them release caches on `main`.
 
 ### Site
 
-- [ ] **On the first Nextra release after 4.6.1**: move the `nextra-theme-docs`
-  override in `docs/package.json` to Zod 4.6.6 or later, or drop it, and check
-  the static build. The Dependabot alert on Zod is dismissed as a tolerable
-  risk until then ([docs/README.md](../docs/README.md)). Proven when the site
-  builds and `docs/README.md` says so.
+- [ ] **On the first Nextra release after 4.6.1** (shuding/nextra#4990): move
+  the `nextra-theme-docs` override in `docs/package.json` to zod 4.6.6 or
+  later, or drop it, and drop the katex and minimatch overrides its own
+  ranges cover. Proven when `npm audit` in `docs/` is clean and the site
+  builds.
+
+Overrides in `docs/package.json`:
+
+| Package | Override | Why |
+| --- | --- | --- |
+| katex | `^0.18.2` | advisories below 0.18.2; Nextra and mermaid ask for 0.16 |
+| minimatch | `^11.0.1` | advisories below 11.0.1; Nextra → ts-morph asks for 10 |
+| zod | `4.1.12` under `nextra-theme-docs` | **kept vulnerable on purpose**: newer zod breaks Nextra 4.6.1 (shuding/nextra#5036). It validates the repository's own config at build time only; the alert (GHSA-mrhx-c7xc-m3w5) is dismissed as a tolerable risk |
+| @xmldom/xmldom | `^0.9.12` under `speech-rule-engine@4.1.4` | advisories of the version speech-rule-engine asks for |
 
 ## Follow-ups to file
 
@@ -60,3 +94,20 @@ four of them release caches on `main`.
   The indexit skill describes the post → note workflow it would build on; the
   tool that would use it lives outside this repository. File it when the owner
   picks it up.
+
+## Checks by occasion
+
+Not open work: what to check each time the occasion comes.
+
+### After Dependabot fails or a security alert opens
+
+A security update of a transitive dependency of `docs/` fails with
+`security_update_not_possible` when its parent pins an older range.
+
+- [ ] **Lift it with `overrides`** in `docs/package.json`, then `npm install`
+  and `npm audit` in `docs/`, and build the site. Proven when `npm ls <name>`
+  shows the patched version and the site builds; add a row to the table of
+  overrides above.
+- [ ] **When an override cannot be lifted** (the site breaks), dismiss the
+  alert as a tolerable risk with the reason and the upstream issue, and say
+  so in the table.
