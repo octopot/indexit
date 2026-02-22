@@ -3,7 +3,7 @@
 | Workflow | Name | Runs on | Does |
 | --- | --- | --- | --- |
 | [ci](#ci) | Continuous integration | PR and push to main (Go files, config schema, `skills/`, release config), `v*` tag, monthly, manual | Lint, tests, coverage to Codecov, vulnerabilities, release config |
-| [cd](#cd) | Continuous delivery | `v*` tag, manual | Check the tag, test, publish the release, the Homebrew Formula, the agent skill and the module to go.octolab.org; a snapshot on manual runs |
+| [cd](#cd) | Continuous delivery | `v*` tag, manual | Check the tag, test, publish the release, the Homebrew Formula, the agent skill, the installer and the module to go.octolab.org; a snapshot on manual runs |
 | [docs](#docs) | Documentation delivery | PR and push to main (`docs/`), monthly, manual, reusable | Build the site; deploy it to Pages from main |
 | [tools](#tools) | Tools validation | PR and push to main (`tools/`), monthly, manual | Install the tools module, check generated code and tool vulnerabilities |
 | [doctor](#doctor) | Repository doctor | daily, manual | Compare the repository with GitHub and explain fixes |
@@ -121,7 +121,8 @@ flowchart TB
   publish --> archives[check the skill in the archives]
   archives --> skill[skill job: publish the skill, stable tags only] --> catalog[(octolab/skills)]
   publish --> vanity[vanity job: publish the module, stable tags only] --> modules[(octolab/vanity)]
-  skill & vanity --> notify[notify]
+  publish --> install[install job: publish the installer, stable tags only] --> installer[(octolab/install)]
+  skill & vanity & install --> notify[notify]
 ```
 
 - **A release is a curated note plus a tag.** Write `docs/content/changelog/<tag>.md`:
@@ -192,6 +193,20 @@ flowchart TB
   the App credentials, the job warns and ends green. The job is separate so
   that a failed publication can be rerun alone
   (`gh run rerun <run-id> --failed`) while the release stays as it is.
+- **The installer goes to install.octolab.org.** For a stable tag, the
+  `install` job runs
+  [octomation/install-action](https://github.com/octomation/install-action),
+  pinned to a release tag: it reads `metadata.json` and `artifacts.json`,
+  which the release job keeps as the workflow artifact `release-meta` for 30
+  days (GoReleaser writes `artifacts.json` after it publishes, and an
+  immutable release takes no file afterwards), renders
+  one POSIX shell script and writes it to `dist/indexit` in
+  `octolab/install`, with a commit signed as the App, served at
+  `https://install.octolab.org/indexit`. The catalog token is minted
+  separately, from the same App installed on `octolab/install`. Without the
+  App credentials, the job warns and ends green. The job is separate so that
+  a failed publication can be rerun alone (`gh run rerun <run-id> --failed`)
+  while the release stays as it is.
 - The binary is neither signed nor notarized. Homebrew does not quarantine
   what a Formula downloads, so the Formula needs no step to clear it.
 - A manual run on a branch builds a snapshot and publishes nothing, but still
