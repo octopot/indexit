@@ -31,7 +31,8 @@ four of them release caches on `main`.
   case.
 - [ ] **File an issue**: `cd` downloads GoReleaser from GitHub Releases on every
   run, and v0.4.1 needed five attempts over 2h25m because the download
-  answered 504, although the tools module pins the same v2.18.2.
+  answered 504. GoReleaser is out of the tools module, so the download is its
+  only source, also for the `vulns` job of `ci` and the warmup.
 
 ### Milestones (redesigned on 2026-11-24)
 
@@ -60,15 +61,24 @@ what v0.1.0–v0.4.0 shipped, M4 and M5 are ahead
 
 ### Tools
 
-- [ ] **When `golang.org/x/crypto` tags a release after v0.58.0**: bump it in
-  `tools/` with `go get golang.org/x/crypto@<tag>` there. GO-2026-5932 is fixed
-  only in an untagged commit, which moves `openpgp` into the module
-  `golang.org/x/crypto/openpgp`, deprecated and with no fix: GoReleaser reaches
-  it through ko and cosign, so after the bump it stays reported as
-  `Fixed in: N/A`. GO-2026-6225 in
-  `github.com/chrismellard/docker-credential-acr-env` has no fix; `cd`
-  installs the tools but doesn't scan them. Proven when `tools` on `main` is
-  green or fails only on advisories with `Fixed in: N/A`.
+- [ ] **On the first release of goreleaser/fileglob that builds with
+  github.com/gobwas/glob v1**: return `github.com/goreleaser/goreleaser/v2` to
+  the tools module next to golangci-lint and bring the `go-dist-check` target
+  back, also in `full-check`. golangci-lint v2.16.0 requires glob v1.0.0, and
+  fileglob v1.4.1 imports packages that glob v1 no longer has, so the two do
+  not build in one module. Until then goreleaser-action alone builds the
+  release, and its step "Install GoReleaser" in `ci.yml` serves
+  `make release-config-check`. Proven when `make tools` installs goreleaser
+  and `make go-dist-check` passes. GoReleaser brings GO-2026-5932
+  (`golang.org/x/crypto/openpgp`, through ko and cosign) and GO-2026-6225
+  (`github.com/chrismellard/docker-credential-acr-env`) back into
+  `make go-tools-check` unless they have a fix by then.
+  `go-dist-installer` is no part of it: it needs godownloader, which is
+  archived and not in the tools module.
+- [ ] **Tool pins**: nothing moves the GoReleaser version that `ci.yml`,
+  `cd.yml` and `warmup.caches.yml` pin, v2.18.2: it is out of `tools/go.mod`,
+  so `make update` and Dependabot do not see it. Move the three together by
+  hand; `make tool-pins-check` catches a drift between them.
 
 ### Site
 
