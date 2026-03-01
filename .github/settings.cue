@@ -18,7 +18,7 @@ package settings
 	// Secrets the workflows need, by name. Values never live here.
 	// `make doctor` checks that each one exists and is passed by a workflow,
 	// and prints how to create a missing one.
-	secrets?: [Name=string & =~"^[A-Z_][A-Z0-9_]*$"]: #Secret
+	secrets?: [string & =~"^[A-Z_][A-Z0-9_]*$"]: #Secret
 
 	// GitHub Pages as the REST API reports it (GET /repos/{owner}/{repo}/pages).
 	// The docs build bakes the site URL in, so cd.docs.yml and cd.yml refuse
@@ -27,7 +27,7 @@ package settings
 
 	// Workflows kept off on purpose, by file name. `make doctor` expects
 	// these in the declared state and every other workflow active.
-	workflows?: [File=string & =~"^[A-Za-z0-9._-]+\\.ya?ml$"]: #Workflow
+	workflows?: [string & =~"^[A-Za-z0-9._-]+\\.ya?ml$"]: #Workflow
 
 	...
 }
