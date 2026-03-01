@@ -5,7 +5,7 @@
 | [ci](#ci) | Continuous integration | PR and push to main (Go files, config schema, `skills/`, release config), `v*` tag, monthly, manual | Lint, tests, coverage to Codecov, vulnerabilities, release config |
 | [cd](#cd) | Continuous delivery | `v*` tag, manual | Check the tag, test, publish the release, the Homebrew Formula, the agent skill, the installer and the module to go.octolab.org; a snapshot on manual runs |
 | [docs](#docs) | Documentation delivery | PR and push to main (`docs/`), monthly, manual, reusable | Build the site; deploy it to Pages from main |
-| [tools](#tools) | Tools validation | PR and push to main (`tools/`), monthly, manual | Install the tools module, check generated code and tool vulnerabilities |
+| [tools](#tools) | Tools validation | PR and push to main (tools and tool pin inputs), monthly, manual | Install the tools module, check generated code, tool versions and vulnerabilities |
 | [doctor](#doctor) | Repository doctor | daily, manual | Compare the repository with GitHub and explain fixes |
 | [caches](#caches) | Workflow caches cleanup | monthly, manual, reusable | Delete all Actions caches |
 | [warmup](#warmup) | Workflow caches warmup | after caches cleanup, push to main (`go.sum`, `tools/go.sum`, `.goreleaser.yml`), twice a week, manual | Refill Go, docs and tools caches; keep the release build cache warm |
@@ -250,7 +250,9 @@ flowchart LR
 ```
 
 - Runs on PRs and pushes to main that touch `tools/**.go`, `tools/go.mod`,
-  `tools/go.sum`, the `Makefile` or the workflow itself; monthly; manually.
+  `tools/go.sum` or the inputs to the tool pin check. Those inputs include
+  workflows, local actions, the checker script, `Makefile`, `go.mod`,
+  `README.md` and `docs/content/`. Also runs monthly and on manual dispatch.
 - `make tool-pins-check` catches what `make go-tools-update` leaves behind:
   the golangci-lint version that ci passes to its action must be the one
   `tools/go.mod` requires; GoReleaser is out of the tools module, so the
@@ -359,6 +361,8 @@ flowchart LR
   the settings of the retired Stale app for reference; nothing reads it.
 
 ## Local checks
+
+Pin external actions to the full commit SHA and record the corresponding release tag in the comment. When updating an action, update every reference to the same release across workflows and local actions.
 
 ```sh
 make tools

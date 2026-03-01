@@ -25,7 +25,7 @@ jobs:
 
     steps:
       - name: Checkout the repository
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { fetch-depth: 0 }
 
       # seconds-level safety net for bypassed local hooks, before any build
@@ -52,7 +52,7 @@ jobs:
       - name: Mint the tap token
         if: startsWith(github.ref, 'refs/tags/v')
         id: tap
-        uses: actions/create-github-app-token@v3.4.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ secrets.OCTOLAB_RELEASER_CLIENT_ID }}
           private-key: ${{ secrets.OCTOLAB_RELEASER_KEY }}
@@ -62,7 +62,7 @@ jobs:
       - name: Set up GitHub Pages
         if: startsWith(github.ref, 'refs/tags/v')
         id: pages
-        uses: actions/configure-pages@v6.0.0
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - name: Check the Pages domain
         if: startsWith(github.ref, 'refs/tags/v')
         env:
@@ -80,7 +80,7 @@ jobs:
 
       - name: Set up Go environment
         id: go
-        uses: actions/setup-go@v7.1.0
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: 1.27.x
           cache: false
@@ -89,7 +89,7 @@ jobs:
       # reach of the next tag; a stale fallback still brings the modules
       - name: Restore the release build cache
         id: cache
-        uses: actions/cache/restore@v6.1.0
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ~/.cache/go-build
@@ -111,7 +111,7 @@ jobs:
       - name: Run the release checks and tests
         run: make release-verify test
       - name: Publish the release
-        uses: goreleaser/goreleaser-action@v7.3.0
+        uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
         env:
           GITHUB_TOKEN: ${{ github.token }}
           HOMEBREW_TAP_TOKEN: ${{ steps.tap.outputs.token }}
@@ -127,7 +127,7 @@ jobs:
       # afterwards; a rerun of the install job reads them from this run
       - name: Keep the release metadata for the installer
         if: startsWith(github.ref, 'refs/tags/v') && !contains(github.ref_name, '-')
-        uses: actions/upload-artifact@v7.0.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-meta
           path: |
@@ -150,11 +150,11 @@ jobs:
 
     steps:
       - name: Checkout the repository
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # the tap token is scoped to the tap, so the catalog gets its own
       - name: Mint the catalog token
         id: catalog
-        uses: actions/create-github-app-token@v3.4.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ secrets.OCTOLAB_RELEASER_CLIENT_ID }}
           private-key: ${{ secrets.OCTOLAB_RELEASER_KEY }}
@@ -163,7 +163,7 @@ jobs:
           permission-contents: write
       - name: Publish the agent skill
         id: skill
-        uses: octomation/skills-action@v0.4.3
+        uses: octomation/skills-action@c480ba13589258abcb090bd03493c4dc6cc0048c # v0.4.3
         with:
           tool: indexit
           token: ${{ steps.catalog.outputs.token }}
@@ -199,16 +199,16 @@ jobs:
           fi
       - name: Checkout the repository
         if: steps.preflight.outputs.ready == 'true'
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
       - name: Set up Go environment
         if: steps.preflight.outputs.ready == 'true'
-        uses: actions/setup-go@v7.1.0
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with: { go-version: 1.27.4, cache: false }
       - name: Mint the catalog token
         if: steps.preflight.outputs.ready == 'true'
         id: catalog
-        uses: actions/create-github-app-token@v3.4.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ secrets.OCTOLAB_RELEASER_CLIENT_ID }}
           private-key: ${{ secrets.OCTOLAB_RELEASER_KEY }}
@@ -217,7 +217,7 @@ jobs:
           permission-contents: write
       - name: Publish the module to go.octolab.org
         if: steps.preflight.outputs.ready == 'true'
-        uses: octomation/vanity-action@v0.3.0
+        uses: octomation/vanity-action@45cf5bd1e76b59b7d067b9b1f4ff9b735d84bb0d # v0.3.0
         with:
           token: ${{ steps.catalog.outputs.token }}
           packages: all
@@ -250,7 +250,7 @@ jobs:
       - name: Mint the catalog token
         if: steps.preflight.outputs.ready == 'true'
         id: catalog
-        uses: actions/create-github-app-token@v3.4.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ secrets.OCTOLAB_RELEASER_CLIENT_ID }}
           private-key: ${{ secrets.OCTOLAB_RELEASER_KEY }}
@@ -259,13 +259,13 @@ jobs:
           permission-contents: write
       - name: Download the release metadata
         if: steps.preflight.outputs.ready == 'true'
-        uses: actions/download-artifact@v8.0.2
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: release-meta
           path: dist
       - name: Publish the installer to install.octolab.org
         if: steps.preflight.outputs.ready == 'true'
-        uses: octomation/install-action@v0.4.0
+        uses: octomation/install-action@c6dd7d69429b2f4bfb6d6397e24e17f6bab6e5d8 # v0.4.0
         with:
           token: ${{ steps.catalog.outputs.token }}
           dist: dist
@@ -280,7 +280,7 @@ jobs:
 
     steps:
       - name: Checkout the repository
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { fetch-depth: 0 }
 
       - name: Send notification

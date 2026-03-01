@@ -58,6 +58,8 @@ Tracking:
 >
 > state: OPEN
 
+- [ ] [[IDX-21]] — ci: align workflow and tool checks with Typical Go
+
 ## Idle
 
 > Work has started but is deliberately paused or blocked.

@@ -12,7 +12,13 @@ on:
   pull_request:
     branches: [ main ]
     paths:
-      - '.github/workflows/tools.yml'
+      # Inputs of make tool-pins-check.
+      - '.github/actions/**'
+      - '.github/scripts/tool-pins-check.mjs'
+      - '.github/workflows/**'
+      - 'README.md'
+      - 'docs/content/**'
+      - 'go.mod'
       - 'tools/**.go'
       - 'tools/go.mod'
       - 'tools/go.sum'
@@ -21,7 +27,13 @@ on:
   push:
     branches: [ main ]
     paths:
-      - '.github/workflows/tools.yml'
+      # Inputs of make tool-pins-check.
+      - '.github/actions/**'
+      - '.github/scripts/tool-pins-check.mjs'
+      - '.github/workflows/**'
+      - 'README.md'
+      - 'docs/content/**'
+      - 'go.mod'
       - 'tools/**.go'
       - 'tools/go.mod'
       - 'tools/go.sum'
@@ -41,10 +53,10 @@ jobs:
 
     steps:
       - name: Checkout the repository
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { fetch-depth: 0 }
       - name: Set up Go environment
-        uses: actions/setup-go@v7.1.0
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: 1.27.x
           cache-dependency-path: tools/go.sum
@@ -55,6 +67,10 @@ jobs:
 
       - name: Check git state
         run: make go-tools-tidy generate git-check
+      - name: Set up Node.js environment
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24, package-manager-cache: false }
+
       # before the scan: a tool advisory without a fix must not hide stale pins
       - name: Check tool pins
         run: make tool-pins-check
@@ -69,7 +85,7 @@ jobs:
 
     steps:
       - name: Checkout the repository
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { fetch-depth: 0 }
 
       - name: Send notification

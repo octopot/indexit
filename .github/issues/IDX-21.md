@@ -1,0 +1,35 @@
+---
+code: IDX-21
+id: null
+databaseId: null
+number: null
+url: null
+title: "ci: align workflow and tool checks with Typical Go"
+issueType: null
+labels: []
+assignees:
+  - kamilsk
+milestone: null
+parent: null
+issueFields: {}
+state: OPEN
+stateReason: null
+duplicateOf: null
+createdAt: null
+updatedAt: null
+lastEditedAt: null
+closedAt: null
+---
+
+# ci: align workflow and tool checks with Typical Go
+
+## Motivation
+
+Indexit was created from `go-tool` at `efe80d1`. Use `go-tool v1.2.2` as the reference for aligning its build and release infrastructure.
+
+## Acceptance criteria
+
+- [x] External GitHub Actions use full commit SHAs with their release tags in comments. Every pin resolves to the version already used by indexit.
+- [x] Changes to inputs of the tool version check trigger it in pull requests and on main. The Go compile check and benchmark targets work without `uuidgen`.
+- [x] Workflow lint, tool pin validation, release helper tests and the Go compile check pass locally.
+- [ ] Reconcile local tool targets and release workflows with the template in subsequent changes. Validate release snapshots and publication channels while preserving the CLI, archive layout and Homebrew service contract.
