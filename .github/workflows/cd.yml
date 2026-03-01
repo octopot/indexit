@@ -117,7 +117,7 @@ jobs:
           HOMEBREW_TAP_TOKEN: ${{ steps.tap.outputs.token }}
         with:
           distribution: goreleaser
-          version: v2.18.2
+          version: v2.20.5
           # a cold build of gotd needs ~5GB per target, so four in parallel
           # overrun the 16GB runner; a warm cache needs ~0.6GB — see BUILD_FLAGS
           args: ${{ startsWith(github.ref, 'refs/tags/v') && format('release --clean {0} {1}', env.BUILD_FLAGS, env.RELEASE_NOTES) || format('release --snapshot --clean --skip=publish {0}', env.BUILD_FLAGS) }}

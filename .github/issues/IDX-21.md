@@ -32,4 +32,5 @@ Indexit was created from `go-tool` at `efe80d1`. Use `go-tool v1.2.2` as the ref
 - [x] External GitHub Actions use full commit SHAs with their release tags in comments. Every pin resolves to the version already used by indexit.
 - [x] Changes to inputs of the tool version check trigger it in pull requests and on main. The Go compile check and benchmark targets work without `uuidgen`.
 - [x] Workflow lint, tool pin validation, release helper tests and the Go compile check pass locally.
+- [x] Run the GoReleaser version from go-tool v1.2.2 in CI, delivery and cache warmup. A local snapshot contains the four existing platform archives with the CLI, license and agent skill, and its checksums verify.
 - [ ] Reconcile local tool targets and release workflows with the template in subsequent changes. Validate release snapshots and publication channels while preserving the CLI, archive layout and Homebrew service contract.

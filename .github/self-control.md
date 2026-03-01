@@ -76,7 +76,7 @@ what v0.1.0–v0.4.0 shipped, M4 and M5 are ahead
   `go-dist-installer` is no part of it: it needs godownloader, which is
   archived and not in the tools module.
 - [ ] **Tool pins**: nothing moves the GoReleaser version that `ci.yml`,
-  `cd.yml` and `warmup.caches.yml` pin, v2.18.2: it is out of `tools/go.mod`,
+  `cd.yml` and `warmup.caches.yml` pin, v2.20.5: it is out of `tools/go.mod`,
   so `make update` and Dependabot do not see it. Move the three together by
   hand; `make tool-pins-check` catches a drift between them.
 

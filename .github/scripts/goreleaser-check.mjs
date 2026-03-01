@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
 
-// GoReleaser v2.18.2 generates a Formula, and its service block, only through
+// The pinned GoReleaser generates a Formula, and its service block, only through
 // brews, but check exits 2 for it. Accept only this deliberate exception, never
 // arbitrary validation failures.
 export function acceptedBrewsDeprecation(status, output) {
