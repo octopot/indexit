@@ -215,6 +215,11 @@ export function toolPins(root = '.') {
       const action = step.action
       const version = step.inputs.version
       if (ACTIONS[action]) {
+        // In this mode the action runs the binary already on PATH.
+        if (action === 'golangci/golangci-lint-action' && step.inputs['install-mode']?.value === 'none') {
+          if (version) at(file, version.line, `${action} ignores version with install-mode: none`)
+          continue
+        }
         const { tool, module: base, optional } = ACTIONS[action]
         const req = mods['tools/go.mod'] && required(mods['tools/go.mod'], base)
         if (!req && optional) alone.push({ file, action, tool, base, line: step.line, version })

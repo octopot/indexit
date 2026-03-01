@@ -18,6 +18,8 @@ on:
       - 'internal/config/*.toml'
       - 'internal/dashboard/web/**'
       - '!tools/**'
+      - 'tools/go.mod'
+      - 'tools/go.sum'
       - 'go.mod'
       - 'go.sum'
       - 'Makefile'
@@ -41,6 +43,8 @@ on:
       - 'internal/config/*.toml'
       - 'internal/dashboard/web/**'
       - '!tools/**'
+      - 'tools/go.mod'
+      - 'tools/go.sum'
       - 'go.mod'
       - 'go.sum'
       - 'Makefile'
@@ -76,11 +80,23 @@ jobs:
         with:
           go-version: 1.27.x
           check-latest: true
+          cache-dependency-path: |
+            go.sum
+            tools/go.sum
+
+      - name: Install the linter from tools/go.mod
+        working-directory: tools
+        run: |
+          export GOBIN="${RUNNER_TEMP}/indexit-tools"
+          go install -mod=readonly github.com/golangci/golangci-lint/v2/cmd/golangci-lint
+          echo "${GOBIN}" >> "${GITHUB_PATH}"
 
       - name: Run linter
         uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
         with:
-          version: v2.14.0
+          install-mode: none
+          # The action cache does not track the tools module graph.
+          skip-cache: true
 
   vulns:
     name: Checking vulnerabilities

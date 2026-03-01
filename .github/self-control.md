@@ -75,6 +75,13 @@ what v0.1.0–v0.4.0 shipped, M4 and M5 are ahead
   `make go-tools-check` unless they have a fix by then.
   `go-dist-installer` is no part of it: it needs godownloader, which is
   archived and not in the tools module.
+- [ ] **On the first Dependabot version update for `/tools/`**:
+  [IDX-21](issues/IDX-21.md) is proven when the tools PR triggers Tools
+  validation and CI, and CI installs and runs the linter selected by its
+  `tools/go.mod`. If the PR is missing, inspect the Dependabot run after
+  the cooldown. If the lint job fails, check the selected version and
+  configuration before merging.
+
 - [ ] **Tool pins**: nothing moves the GoReleaser version that `ci.yml`,
   `cd.yml` and `warmup.caches.yml` pin, v2.20.5: it is out of `tools/go.mod`,
   so `make update` and Dependabot do not see it. Move the three together by

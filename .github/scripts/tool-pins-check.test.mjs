@@ -98,6 +98,19 @@ test('agreeing pins pass and are counted', () => fixture({}, ({ cwd, run }) => {
   assert.equal(result.stdout, 'tool-pins: Go 1.27 (8), goreleaser v2.18.2 (1), golangci-lint v2.14.0 (1), Node.js 24 (2)\n')
 }))
 
+test('the linter action can use the installed tools module binary', () => fixture({
+  ...bump('.github/workflows/ci.yml', 'version: v2.14.0', 'install-mode: none'),
+  ...bump('tools/go.mod', 'v2.14.0', 'v2.16.0'),
+}, ({ cwd }) => {
+  assert.deepEqual(toolPins(cwd).errors, [])
+}))
+
+test('a version on a linter action that does not install is misleading', () => fixture({
+  ...bump('.github/workflows/ci.yml', 'version: v2.14.0', 'version: v2.14.0\n          install-mode: none'),
+}, ({ cwd }) => {
+  assert.match(toolPins(cwd).errors[0], /ignores version with install-mode: none/)
+}))
+
 test('a tool moved in tools/go.mod fails every action that pins the old release', () => fixture({
   ...bump('tools/go.mod', 'v2.18.2', 'v2.18.3'),
 }, ({ cwd, run }) => {

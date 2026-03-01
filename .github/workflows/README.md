@@ -30,8 +30,8 @@ flowchart LR
 
 ## Common ground
 
-- All external actions use concrete release tags; Dependabot checks the
-  `github-actions` ecosystem daily. Review upstream changes and the action
+- All external actions use commit SHAs with release tags in comments.
+  Dependabot checks on Mondays, groups maintenance and security updates separately, and waits seven days for version updates. Review upstream changes and the action
   contract before accepting an update. The version history, migration notes
   and verification results of the last audit are in
   [the audit report](../reports/20260918T132440Z.md).
@@ -91,7 +91,7 @@ flowchart LR
 ```
 
 - Runs on PRs and pushes to main that touch Go code (outside `tools/`),
-  `go.mod`, `Makefile`, `Taskfile`, the config schema and its test data, the
+  `go.mod`, `tools/go.mod`, `tools/go.sum`, `Makefile`, `Taskfile`, the config schema and its test data, the
   agent skill in `skills/`, the lint or release configuration, the release
   helpers or hooks, or the workflow itself; on `v*` tags; monthly; manually.
 - Every gate of the release runs here first: an untidy `go.mod`, a broken
@@ -254,8 +254,7 @@ flowchart LR
   workflows, local actions, the checker script, `Makefile`, `go.mod`,
   `README.md` and `docs/content/`. Also runs monthly and on manual dispatch.
 - `make tool-pins-check` catches what `make go-tools-update` leaves behind:
-  the golangci-lint version that ci passes to its action must be the one
-  `tools/go.mod` requires; GoReleaser is out of the tools module, so the
+  CI installs golangci-lint from `tools/go.mod`. GoReleaser is out of the tools module, so the
   versions that ci, cd and warmup pass to its action must each name one
   release, the same one; the Go versions in
   `tools/go.mod`, the workflows, `GO_VERSIONS` of the `Makefile` and "Go X.Y

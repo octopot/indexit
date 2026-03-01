@@ -13,14 +13,14 @@ make go-tools-update        # go get tool, tidy, reinstall
 | Tool | Used for |
 | --- | --- |
 | `cue` | `make config-vet`: validate `.github/settings.json` against `.github/settings.cue` and the config fixtures in `internal/config/testdata` against `internal/config/config.cue` |
-| `golangci-lint` | `make lint`; the version matches `ci.yml` |
+| `golangci-lint` | `make lint`; CI builds the same version from this module |
 | `govulncheck` | `make go-deps-check` for the application, `make go-tools-check` for the tools |
 | `mockgen` | mocks for `go:generate`; the application has none yet |
 | `goimports` | `make format`, and `make generate` after `go generate` rewrites the skill reference |
 
-Every binary comes from `go install tool`, and `tools.yml` checks that `go list tool` matches the installed executables. Modules behind the `tool` directive are required as `// indirect`, so the tool pattern is the only way to select them.
+`make tools` installs the binaries with `go install tool`, and `tools.yml` checks that `go list tool` matches the installed executables. The `tool` directive selects the development tools for batch installation even though their modules are marked `// indirect`.
 
-Dependabot skips indirect requirements, so its `/tools/` entry raises only security updates ([dependabot-core#12050](https://github.com/dependabot/dependabot-core/issues/12050)). Update with `make go-tools-update` and review the diff; when `golangci-lint` moves, update the pinned version in the workflows too: `make tool-pins-check` names each one left behind.
+Dependabot opens grouped version and security updates for this module, including dependencies declared with `tool`. For manual updates, run `make go-tools-update`. CI installs golangci-lint from this module and uses that binary for the lint job.
 
 GoReleaser is not in this module: `goreleaser/fileglob` does not build with the `github.com/gobwas/glob` v1 that golangci-lint v2.16.0 requires ([.github/self-control.md](../.github/self-control.md)). The workflows install it with `goreleaser/goreleaser-action`, and `make tool-pins-check` holds `ci.yml`, `cd.yml` and `warmup.caches.yml` to one release of it. `make release-config-check` runs the `goreleaser` on `PATH`: install the version `cd.yml` pins.
 
