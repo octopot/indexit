@@ -39,11 +39,11 @@ The list shows two notes called Beacon. The export contains only the note from S
 
 ## Acceptance criteria
 
-- [ ] On macOS, read Notes through Automation without editing the library. Show accounts, nested and empty folders and note IDs. Explain how to grant access if denied.
-- [ ] Filter by account, folder subtree, title and exact ID. Offer a text tree, JSONL for fx and ID-first TSV for fzf. Listing reads metadata only.
-- [ ] Fetch bodies on demand. Export JSONL, plain text, HTML or Markdown to stdout or new files. Optional YAML front matter retains the ID, account, folder, title and creation and modification dates. Never overwrite an existing file.
-- [ ] In `indexit tui apple notes --demo`, navigate folders, search by title, open a note, mark a selection and export it. Quitting without export leaves stdout empty.
-- [ ] A protected note exposes neither title nor body. JSONL keeps its ID and locked status. Other document formats skip it. The offline demo includes a protected note.
+- [x] On macOS, read Notes through Automation without editing the library. Show accounts, nested and empty folders and note IDs. Explain how to grant access if denied.
+- [x] Filter by account, folder subtree, title and exact ID. Offer a text tree, JSONL for fx and ID-first TSV for fzf. Listing reads metadata only.
+- [x] Fetch bodies on demand. Export JSONL, plain text, HTML or Markdown to stdout or new files. Optional YAML front matter retains the ID, account, folder, title and creation and modification dates. Never overwrite an existing file.
+- [x] In `indexit tui apple notes --demo`, navigate folders, search by title, open a note, mark a selection and export it. Quitting without export leaves stdout empty.
+- [x] A protected note exposes neither title nor body. JSONL keeps its ID and locked status. Other document formats skip it. The offline demo includes a protected note.
 
 ## Out of scope
 

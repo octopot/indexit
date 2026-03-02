@@ -8,6 +8,7 @@ import (
 	cli "go.octolab.org/toolkit/cli/cobra"
 
 	"go.octolab.org/toolset/indexit/internal/buildinfo"
+	"go.octolab.org/toolset/indexit/internal/command/apple"
 	"go.octolab.org/toolset/indexit/internal/command/telegram"
 	"go.octolab.org/toolset/indexit/internal/config"
 	"go.octolab.org/toolset/indexit/internal/exitcode"
@@ -74,8 +75,12 @@ func New() *cobra.Command {
 	command.PersistentFlags().DurationVar(&heartbeat, "heartbeat", 10*time.Second,
 		"emit a 'still waiting...' line if a network call exceeds this duration (0 disables)")
 
-	/* configure instance */
+	tui := &cobra.Command{Use: "tui", Short: "Browse data in the terminal"}
+	tui.AddCommand(apple.TUI())
+
 	command.AddCommand(
+		apple.New(),
+		tui,
 		telegram.New(),
 		telegram.NewService(),
 		skillCommand(skills.Indexit()),

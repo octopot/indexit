@@ -1,6 +1,7 @@
 export default {
   workflows: { type: 'separator', title: 'Make it useful' },
   explore: 'Explore & find',
+  'apple-notes': 'Apple Notes',
   peers: 'Describe channels & groups',
   messages: 'Explore conversations',
   media: 'Save topics & media',

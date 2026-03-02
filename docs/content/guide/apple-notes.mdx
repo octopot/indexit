@@ -1,0 +1,63 @@
+---
+title: Apple Notes
+description: Browse the folder tree, search note titles and export a selection as Markdown or JSONL.
+---
+
+# Apple Notes
+
+Check `indexit apple notes --help` for support in your build. On macOS, open Notes and allow your terminal to control it when prompted. You can review access in System Settings → Privacy & Security → Automation. No Telegram login is needed. The commands read what the local Notes scripting interface exposes, including shared notes. Wait for sync before taking a snapshot.
+
+Try the examples with fictional data on macOS or Linux. Remove `--demo` for your library and choose your own paths and IDs.
+
+## Explore accounts and folders
+
+```sh
+indexit apple notes tree --demo -d -L 2
+```
+
+```text
+Notes
+├── iCloud/
+│   ├── Archive/
+│   └── Studio/
+└── On My Mac/
+    └── Desk/
+```
+
+Omit `-d` to include notes. Omit `-L` to see every level. Add `--ids` to distinguish identical names. Use `-f jsonl` for one record per node with its type, depth and parent ID.
+
+## Find a note
+
+```sh
+indexit apple notes list --demo --account iCloud --folder Studio --query beacon | fx
+indexit apple notes list --demo -f tsv | fzf --delimiter='\t' --with-nth=2..
+```
+
+The list contains metadata only. TSV puts the note ID first, followed by the title and location. All four commands accept the same filters. Account and folder accept exact IDs or names (for folders, the full path below the account, including descendants). If several accounts or folders match, pass the ID from `tree -d --ids` or narrow the folder search with `--account`. An exact ID takes precedence over a name. Within a path component, use `%2F` for a literal slash and `%25` for a percent sign. Use `--query` for a case-insensitive title substring, `--id` for an exact note and `--limit` to cap matches in tree order.
+
+```sh
+id=$(indexit -q apple notes list --demo -f tsv | fzf --delimiter='\t' --with-nth=2.. | cut -f1)
+if [ -n "$id" ]; then indexit apple notes export --demo --id "$id" -f markdown; fi
+```
+
+## Read and export
+
+```sh
+indexit apple notes export --demo --id n2 | fx
+indexit apple notes export --demo --id n2 -f text
+indexit apple notes export --demo --folder Studio -o ./snapshot
+```
+
+By default stdout is JSONL with metadata, plain text and HTML. Use `-f text`, `-f html` or `-f markdown` for consecutive documents. Prefer JSONL when another program needs record boundaries. Treat HTML as untrusted input.
+
+With `-o DIR`, each note becomes a new file in that directory. The default is Markdown with YAML front matter including IDs, account, folder, title, timestamps and sharing status. Use `--frontmatter=false` for just the body. A suffix derived from the ID separates identical titles. A collision or read error stops the export and leaves earlier files in place. Use a fresh directory for each snapshot.
+
+Protected notes have a blank title and no body in JSONL. Other export formats skip them. Markdown approximates HTML formatting. Attachments, checklist state and rich layout may be missing. Keep the originals.
+
+## Browse in a terminal
+
+```sh
+indexit tui apple notes --demo -o ./selection
+```
+
+Move with the arrows. Enter toggles a folder or opens a note. Scroll with the arrows and return with Esc. Press `/` to filter titles, Enter to accept or Esc to clear. Space toggles a mark. Press `e` to exit and export all marked notes, including any hidden by the filter, or the current unlocked note when nothing is marked. Press `q` to leave without exporting. The interface uses stderr, so stdout can feed another program.

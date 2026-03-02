@@ -18,6 +18,81 @@ Global flags, accepted by every command in any position:
 - `-q, --quiet`: suppress everything below error level (stdout payload unaffected)
 - `-v, --verbose count`: increase log verbosity (-v debug, -vvv enables gotd internals)
 
+## indexit apple
+
+Read local Apple data
+
+```text
+indexit apple [command]
+```
+
+## indexit apple notes
+
+Browse Apple Notes on macOS
+
+```text
+indexit apple notes [command]
+```
+
+## indexit apple notes export
+
+Read notes to stdout or separate files
+
+```text
+indexit apple notes export [flags]
+```
+
+Flags:
+
+- `--account string`: account name or ID
+- `--demo`: use sample data without opening Notes
+- `--folder string`: folder path within account or folder ID, including descendants
+- `-f, --format string`: output format [jsonl markdown text html] (default "jsonl")
+- `--frontmatter`: include YAML metadata in Markdown (default true)
+- `--id string`: exact note ID
+- `--limit int`: maximum notes in tree order (0 for all)
+- `-o, --output string`: directory for one new file per note (defaults to markdown)
+- `--query string`: case-insensitive title substring
+
+## indexit apple notes list
+
+List note metadata
+
+```text
+indexit apple notes list [flags]
+```
+
+Flags:
+
+- `--account string`: account name or ID
+- `--demo`: use sample data without opening Notes
+- `--folder string`: folder path within account or folder ID, including descendants
+- `-f, --format string`: output format [jsonl tsv] (default "jsonl")
+- `--id string`: exact note ID
+- `--limit int`: maximum notes in tree order (0 for all)
+- `--query string`: case-insensitive title substring
+
+## indexit apple notes tree
+
+Show accounts, folders and notes
+
+```text
+indexit apple notes tree [flags]
+```
+
+Flags:
+
+- `--account string`: account name or ID
+- `--demo`: use sample data without opening Notes
+- `-d, --dirs-only`: show accounts and folders only
+- `--folder string`: folder path within account or folder ID, including descendants
+- `-f, --format string`: output format [text jsonl] (default "text")
+- `--id string`: exact note ID
+- `--ids`: show IDs in text output
+- `-L, --level int`: depth (accounts at 1, 0 for all)
+- `--limit int`: maximum notes in tree order (0 for all)
+- `--query string`: case-insensitive title substring
+
 ## indexit service
 
 Manage the local photograph service
@@ -359,6 +434,42 @@ indexit telegram fetch topics [flags]
 Flags:
 
 - `--dialog string` (required): dialog UID
+
+## indexit tui
+
+Browse data in the terminal
+
+```text
+indexit tui [command]
+```
+
+## indexit tui apple
+
+Browse local Apple data
+
+```text
+indexit tui apple [command]
+```
+
+## indexit tui apple notes
+
+Explore Apple Notes and export a selection
+
+```text
+indexit tui apple notes [flags]
+```
+
+Flags:
+
+- `--account string`: account name or ID
+- `--demo`: use sample data without opening Notes
+- `--folder string`: folder path within account or folder ID, including descendants
+- `-f, --format string`: output format [jsonl markdown text html] (default "jsonl")
+- `--frontmatter`: include YAML metadata in Markdown (default true)
+- `--id string`: exact note ID
+- `--limit int`: maximum notes in tree order (0 for all)
+- `-o, --output string`: directory for one new file per note (defaults to markdown)
+- `--query string`: case-insensitive title substring
 
 ## indexit version
 
