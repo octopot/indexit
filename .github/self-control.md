@@ -8,6 +8,19 @@ is proven or moved into an issue; a release adds the checks it leaves open
 
 ## Watch
 
+### Apple exports
+
+- [ ] **Before v0.5.0**, compare a real iPhone export read as ZIP and as
+  extracted XML ([IDX-19](issues/IDX-19.md)). Match catalog counts and check
+  one familiar measurement, unit, source, timestamp and Markdown output.
+  Reproduce any mismatch with synthetic data and fix the reader before
+  release. Keep personal exports private.
+- [ ] **Before v0.5.0 and after macOS changes**, compare the folder and
+  recording counts with Voice Memos after sync ([IDX-18](issues/IDX-18.md)).
+  Verify a copied M4A against the source and the Markdown checksum. Compare
+  the duration and content of an edited recording with the app's export.
+  If they differ, document the limitation and use the Finder export.
+
 ### Release build cache ([IDX-6](issues/IDX-6.md), #105)
 
 The issue now asks for one bounded release cache on `main`, not an exact key
@@ -34,30 +47,12 @@ four of them release caches on `main`.
   answered 504. GoReleaser is out of the tools module, so the download is its
   only source, also for the `vulns` job of `ci` and the warmup.
 
-### Milestones (redesigned on 2026-11-24)
+### Message formatting
 
-The milestones now name what a user gets: M1–M3 are closed after the fact by
-what v0.1.0–v0.4.0 shipped, M4 and M5 are ahead
-([IDX-P1](roadmap/IDX-P1.md)).
-
-- [ ] **At the next roadmap review, before v0.5.0**: the closed milestones
-  helped, not only shipped. Proof: a Telegram conversation was exported and
-  used without copying messages by hand ([IDX-M1](roadmap/IDX-M1.md)); a
-  channel or person note was filled from `fetch peer` without copying profile
-  fields ([IDX-M2](roadmap/IDX-M2.md)); notes saved from posts still show their
-  photographs ([IDX-M3](roadmap/IDX-M3.md)). If one fails, file an issue on
-  what got in the way.
-- [ ] **Owner's decision**: criterion 3 of [IDX-8](issues/IDX-8.md) (#109) is
-  false as written: an invite Telegram lets the account temporarily peek into
-  gives a full card to a non-member, as the v0.2.0 guide says. Reword it to
-  the shipped behaviour and tick it, or keep it open. Proven when `roadmap` no
-  longer reports IDX-8.
 - [ ] **Owner's decision, before [IDX-10](issues/IDX-10.md) (#128) starts**:
   whether the agent skill's note recipe renders formatting entities. If it
-  does, that is a second task of [IDX-M4](roadmap/IDX-M4.md), and its done when
-  names the note.
-- [ ] **Owner's decision**: the title of the board, "Telegram integration", now
-  that [IDX-M5](roadmap/IDX-M5.md) is the vault index.
+  does, that is a separate task in the formatting milestone and the milestone
+  should include a note in its acceptance criteria.
 
 ### Tools
 

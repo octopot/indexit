@@ -4,72 +4,32 @@ id: MI_kwDOSVi84s4BExLM
 databaseId: 18027212
 number: 1
 url: https://github.com/octopot/indexit/milestone/1
-title: "Telegram fetcher PoC implementation"
+title: "M1: Export Telegram chats and look up profiles"
 state: OPEN
 openIssueCount: 0
 closedIssueCount: 6
 dueOn: null
 createdAt: 2026-09-23T17:27:44Z
-updatedAt: 2026-11-22T16:19:29Z
+updatedAt: 2026-12-25T13:38:52Z
 closedAt: null
 ---
 
-# Telegram fetcher PoC implementation
+# M1: Export Telegram chats and look up profiles
 
-Read-only Telegram fetcher in the indexit CLI — dialogs, messages, topics, contacts, multi-account — delivered in four phases.
+Choose a Telegram chat or forum topic and keep its messages and files together. Use channel descriptions and the profile details Telegram shares with you to give the conversation context in your notes.
 
-Milestone of [[IDX-P1]]. Tracks the four-phase PoC defined in [[Telegram fetcher, PoC implementation plan]] (see its `PoC phases` section and §12 milestones). Tasks below map 1:1 to the §12 milestone IDs.
+**What you get after upgrading**
 
-## Progress
+- Connect through an MTProto proxy when your network blocks direct access. [[IDX-1]]
+- Sign in by scanning a QR code when a login code fails to arrive. [[IDX-2]]
+- List forum topics and export one topic’s messages as JSONL using a link that includes both the topic ID and the message ID. [[IDX-3]]
+- Download media from a chat or topic and match each file to its message using the download manifest. [[IDX-4]]
+- Find the discussion group linked to a channel and inspect an invitation without joining the chat. [[IDX-8]]
+- Read the bio and personal channel a person shares, or the description and commands a bot provides. [[IDX-9]]
 
-**12 / 19 tasks closed.** Phase 1 is functionally complete and shipped in v0.1.0; the remaining Phase-1 work is robustness/polish tracked in `.github/reports/` and `.github/reviews/`. Phase 2 is done: peer cards for channels, groups and invite links in v0.2.0, account status in v0.2.1, user and bot cards with an account-bound peer cache in v0.2.2. Phases 3–4 are not started.
+**Done when** you can save the messages and media from one topic, match a downloaded file to its message and fill a channel note from its profile.
 
-| Phase | Scope                       | State       | Done  |
-| ----- | --------------------------- | ----------- | ----- |
-| 1     | Dialogs & messages          | in progress | 6 / 9 |
-| 2     | Topics & single message     | done        | 6 / 6 |
-| 3     | Contacts & Stories          | not started | 0 / 2 |
-| 4     | Multiple accounts & proxies | not started | 0 / 2 |
-
-Legend: `[x]` done · `[ ] 🔄` in progress · `[ ]` not started.
-
-### Phase 1 — Dialogs & messages
-
-- [ ] 🔄 1.0 Repo/toolchain refresh — module path, Go baseline, root command, GoReleaser identity and release workflow done; **open:** `viper` still linked through `go.octolab.org/toolkit/cli/cobra`
-- [x] 1.1 UID grammar (`uid.Parse`, `debug uid`)
-- [x] 1.2 Auth & session (login/status/logout, QR login, SOCKS5/MTProto/HTTP proxies, device identity) — minor: `INDEXIT_LOG_LEVEL` not wired
-- [x] 1.3 DialogsFetcher (no limit)
-- [x] 1.4 Peer cache + numeric resolution
-- [x] 1.5 MessagesFetcher (`--limit`/`--from`/`--to`/`--min-id`/`--max-id`)
-- [x] 1.6 URL forms + cache-bound `t.me/c` handling
-- [ ] 🔄 1.7 RateGuard robustness + contract tests — `FLOOD_WAIT` ceilings done; **open:** retry budget / transport backoff, `PEER_FLOOD` guidance
-- [ ] 🔄 1.8 Polish: stderr summary, exit codes, `--help` — verbose tiers and README done; **open:** single summary line + `flood_waits`, golden tests
-
-### Phase 2 — Topics & single message
-
-- [x] 2.0 Forum-topic history via `messages.getReplies`
-- [x] 2.1 Topic discovery — `fetch topics --dialog=<uid>` (`messages.getForumTopics`) — [[IDX-3]]
-- [x] 2.2 Single message — `fetch message <msg-uid>` (URL anchor applied)
-- [x] 2.3 Media download — `fetch media --dialog=<uid> --dir <path>` (`gotd` downloader) — [[IDX-4]]
-- [x] 2.4 Peer cards — `fetch peer <ref>…`: channels, groups and invite links described without joining — [[IDX-8]]
-- [x] 2.5 User and bot cards — `fetch peer` reads `users.getFullUser`: bio, personal channel, bot description and commands — [[IDX-9]]
-
-### Phase 3 — Contacts & Stories
-
-- [ ] 3.0 Contacts fetcher — `fetch contacts`, `--dialogs=<uid>`
-- [ ] 3.1 Story viewers — `fetch contacts --stories[=<story-uid>]` (`stories.getStoryViewsList`)
-
-### Phase 4 — Multiple accounts & proxies
-
-- [ ] 4.0 Multi-account — multiple session files, selectable per invocation
-- [ ] 4.1 Multi-proxy — proxy pool with failover between proxies
-
-## Known gaps (Phase 1 robustness/polish)
-
-Functional behaviour is in place; these are tracked, not blocking:
-
-- Spec-compliance: `.github/reports/` (e.g. `INDEXIT_LOG_LEVEL`, verbose tiers, `flood_waits` counter, GoReleaser identity, `viper`, `PEER_FLOOD` guidance).
-- Code quality / bugs: `.github/reviews/` (e.g. logger mutex copy, pagination guards, RateGuard retry budget, append/atomicity, golden/mapper test coverage).
+Delivery starts with v0.1.0. Channel and group cards arrived in v0.2.0, followed by user and bot cards in v0.2.2.
 
 ## Issues
 

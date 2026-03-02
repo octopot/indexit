@@ -20,8 +20,8 @@ state: CLOSED
 stateReason: COMPLETED
 duplicateOf: null
 createdAt: 2026-10-04T12:47:22Z
-updatedAt: 2026-10-04T13:29:53Z
-lastEditedAt: 2026-10-04T12:55:14Z
+updatedAt: 2026-12-25T13:31:47Z
+lastEditedAt: 2026-12-25T13:31:47Z
 closedAt: 2026-10-04T13:29:53Z
 ---
 
@@ -50,13 +50,13 @@ A fetch command that takes one or more references and answers each with a JSONL 
 
 ## Acceptance criteria
 
-- [ ] a public channel by username yields its description, member count and linked discussion group;
-- [ ] a discussion group yields the channel it belongs to;
-- [ ] an invite link to a chat the account is in yields the full card; to any other chat, what Telegram previews and a reason why there is no identity;
-- [ ] an expired or revoked invite, an unknown username, a numeric ID unknown to the session, and a user or bot each yield a distinct reason;
-- [ ] one card per reference, in order, whatever fails in between;
-- [ ] the exit status tells a run where nothing could be described from a partial one;
-- [ ] the guide documents the card fields and the reasons.
+- [x] a public channel by username yields its description, member count and linked discussion group;
+- [x] a discussion group yields the channel it belongs to;
+- [x] a valid invite yields a full card for a member or when Telegram allows a temporary peek. A peek carries `invite.peek` and `invite.member: false`. Otherwise the preview has no `uid` and reports `invite_not_member`;
+- [x] an expired or revoked invite, an unknown username, a numeric ID unknown to the session, and a user or bot each yield a distinct reason;
+- [x] one card per reference, in order, whatever fails in between;
+- [x] the exit status tells a run where nothing could be described from a partial one;
+- [x] the guide documents the card fields and the reasons.
 
 ## Verification
 

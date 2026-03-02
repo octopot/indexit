@@ -8,8 +8,8 @@ owner:
   id: null
   login: "octopot"
   type: Organization
-title: "Telegram integration"
-shortDescription: "Read-only personal-data ingestion from Telegram into the Sparkle index — dialogs, messages, topics, contacts, multi-account."
+title: "Data sources"
+shortDescription: "Browse and export Telegram and Apple data for notes and processing pipelines."
 public: true
 closed: false
 createdAt: null
@@ -17,21 +17,16 @@ updatedAt: null
 closedAt: null
 ---
 
-# Telegram integration
+# Data sources
 
-Bring Telegram into the `indexit` ingest pipeline as a first-class, read-only source for the Sparkle index. The `indexit telegram` subcommand streams the user's own Telegram data (dialogs, message history, forum topics, contacts, and Story viewers) as stable JSONL that a downstream Sparkle indexer can consume without re-fetching.
+Browse your data and pass selected records to another tool. Each milestone covers a source and the workflows it supports.
 
-Design and scope live in the spec: [[Telegram fetcher, PoC implementation plan]].
+- [[IDX-M1]] — Export Telegram chats and look up profiles
+- [[IDX-M2]] — Choose what to export from your Apple apps
 
-Milestones:
+**Telegram references**
 
-- [[IDX-M1]] — Telegram fetcher PoC implementation: open; Phase 1 functionally complete, Phase 2 done; 12 / 19 tasks closed.
-
-Later milestones (not yet opened) will graduate the PoC into the wider pipeline — e.g. durable peer/message store, and wiring the JSONL stream into the Sparkle indexer itself.
-
-Tracking:
-
-- Spec / plan: [[Telegram fetcher, PoC implementation plan]]
+- [[Telegram fetcher, PoC implementation plan]]
 - Spec-compliance audits: `.github/reports/`
 - Code-review iterations: `.github/reviews/`
 
@@ -51,6 +46,10 @@ Tracking:
 
 - [ ] [[IDX-10]] — fetch: keep the author's formatting of message text
 - [ ] [[IDX-14]] — vault: index notes by filters and serve the index
+- [ ] [[IDX-16]] — apple: browse and export Notes
+- [ ] [[IDX-17]] — apple: browse and export Reminders
+- [ ] [[IDX-18]] — apple: browse and export Voice Memos
+- [ ] [[IDX-19]] — apple: browse and export Apple Health
 
 ## In progress
 
