@@ -35,4 +35,5 @@ Indexit was created from `go-tool` at `efe80d1`. Use `go-tool v1.2.2` as the ref
 - [x] Run the GoReleaser version from go-tool v1.2.2 in CI, delivery and cache warmup. A local snapshot contains the four existing platform archives with the CLI, license and agent skill, and its checksums verify.
 - [x] Match the template Dependabot schedule, grouping and cooldown, including version updates for tools. A tools-only PR runs CI with the golangci-lint version in tools/go.mod without a second pin.
 - [x] The repository settings schema validates with the current CUE version and the CUE upgrade proposed in #172. Existing key and value constraints still apply.
+- [ ] Run Hugs readiness checks in CI for the Formula, changelog, installer, skill and Go module. Validate the working copy and catalog ownership without publishing.
 - [ ] Reconcile local tool targets and release workflows with the template in subsequent changes. Validate release snapshots and publication channels while preserving the CLI, archive layout and Homebrew service contract.

@@ -87,17 +87,26 @@ flowchart LR
   lint[lint: golangci-lint]
   test[test: vet and format, tidy modules, tests, coverage, install and skill install checks] --> report[report: Codecov via OIDC]
   vulns[vulns: tool pins, release helpers, settings and config schema, goreleaser config, application vulnerabilities, generated code]
-  lint & test & report & vulns --> notify[notify]
+  hubs[hubs: preview the release channels]
+  lint & test & report & vulns & hubs --> notify[notify]
 ```
 
 - Runs on PRs and pushes to main that touch Go code (outside `tools/`),
   `go.mod`, `tools/go.mod`, `tools/go.sum`, `Makefile`, `Taskfile`, the config schema and its test data, the
-  agent skill in `skills/`, the lint or release configuration, the release
+  agent skill in `skills/`, the README, changelog notes, public assets,
+  the Hugs declaration, the lint or release configuration, the release
   helpers or hooks, or the workflow itself; on `v*` tags; monthly; manually.
 - Every gate of the release runs here first: an untidy `go.mod`, a broken
   `.goreleaser.yml`, a broken release helper or hook, or a vulnerable
   dependency fails on main, not on the tag.
 - `vulns` scans the application only; tool vulnerabilities belong to [tools](#tools).
+- **Hubs** runs on the indexit repository with read access. It previews the
+  Formula, changelog record, installer, skill and module registration, and
+  checks catalog ownership where available. The changelog preview uses the
+  newest stable note and omits the optional Hugs thumbnail. These checks
+  use public catalog access. The publisher checks admission with its catalog token.
+  The skill preview is skipped for a release candidate. The normal skill
+  tests still run in CI.
 - Codecov uses GitHub OIDC (`id-token: write`). The repository must be activated
   in Codecov; no `CODECOV_TOKEN` is needed.
 - PRs get no notification.

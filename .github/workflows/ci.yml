@@ -7,6 +7,10 @@ on:
       - '.github/workflows/ci.yml'
       - '.github/workflows/cd.yml'
       - '.goreleaser.yml'
+      - 'README.md'
+      - 'docs/content/changelog/**'
+      - 'docs/public/**'
+      - '.github/hugs.json'
       - '.github/scripts/**'
       - '.github/hooks/**'
       - '.github/settings.*'
@@ -32,6 +36,10 @@ on:
       - '.github/workflows/ci.yml'
       - '.github/workflows/cd.yml'
       - '.goreleaser.yml'
+      - 'README.md'
+      - 'docs/content/changelog/**'
+      - 'docs/public/**'
+      - '.github/hugs.json'
       - '.github/scripts/**'
       - '.github/hooks/**'
       - '.github/settings.*'
@@ -218,9 +226,109 @@ jobs:
           use_oidc: true
           fail_ci_if_error: true
 
+  hub-check:
+    name: Hubs
+    if: github.repository == 'octopot/indexit'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # hub:check begin
+      # hub:check:brew v1
+      - name: Check brew
+        if: ${{ !cancelled() }}
+        uses: octomation/brew-action@09afe1c368185ac211cbc136b3a7a9e9733420d0 # v0.4.0
+        with:
+          command: check
+          catalog-repository: octolab/homebrew-tap
+          name: indexit
+      # /hub:check:brew
+      # hub:check:changelog v1
+      - name: Find the newest stable release note
+        id: changelog-note
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          shopt -s nullglob
+          tag="$(for file in docs/content/changelog/v*.md; do
+            tag="${file##*/}"
+            tag="${tag%.md}"
+            if [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              printf '%s\n' "$tag"
+            fi
+          done | sort -V | tail -n 1)"
+          if [[ -z "$tag" ]]; then
+            echo "::error::No stable release note in docs/content/changelog"
+            exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - name: Check changelog
+        if: ${{ !cancelled() && steps.changelog-note.outputs.tag != '' }}
+        uses: octomation/changelog-action@1cf1b8e90ee61ee4738d890470eeff6db8a1467d # v0.5.0
+        with:
+          command: check
+          tag: ${{ steps.changelog-note.outputs.tag }}
+          catalog-repository: octolab/changelog
+          notes-url: https://indexit.octolab.org/changelog/{tag}/
+          thumb: ''
+      # /hub:check:changelog
+      # hub:check:install v1
+      - name: Check install
+        if: ${{ !cancelled() }}
+        uses: octomation/install-action@c6dd7d69429b2f4bfb6d6397e24e17f6bab6e5d8 # v0.4.0
+        with:
+          command: check
+          catalog-repository: octolab/install
+          version-command: indexit version
+      # /hub:check:install
+      # hub:check:skills v1
+      - name: Select stable skill checks
+        id: skills-check
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          enabled=true
+          if [[ "$GITHUB_REF" =~ ^refs/tags/v[0-9]+\.[0-9]+\.[0-9]+-rc[0-9]+$ ]]; then
+            enabled=false
+          elif [[ "$GITHUB_REF" != refs/tags/* ]]; then
+            version="$(awk '
+              NR > 1 && /^---[[:space:]]*$/ { exit }
+              /^  version:/ { gsub(/["\047]/, "", $2); print $2; exit }
+            ' skills/indexit/SKILL.md)"
+            if [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+-rc[0-9]+$ ]]; then
+              enabled=false
+            fi
+          fi
+          echo "enabled=$enabled" >> "$GITHUB_OUTPUT"
+      - name: Check skills
+        if: ${{ !cancelled() && steps.skills-check.outputs.enabled == 'true' }}
+        uses: octomation/skills-action@c480ba13589258abcb090bd03493c4dc6cc0048c # v0.4.3
+        with:
+          command: check
+          catalog-repository: octolab/skills
+          tool: indexit
+      # /hub:check:skills
+      # hub:check:vanity v1
+      - name: Set up Go for vanity
+        if: ${{ !cancelled() }}
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Check vanity
+        if: ${{ !cancelled() }}
+        uses: octomation/vanity-action@45cf5bd1e76b59b7d067b9b1f4ff9b735d84bb0d # v0.3.0
+        with:
+          command: check
+          catalog-repository: octolab/vanity
+          packages: all
+      # /hub:check:vanity
+      # hub:check end
+
   notify:
     name: Notifying
-    needs: [ lint, test, report, vulns ]
+    needs: [ lint, test, report, vulns, hub-check ]
     runs-on: ubuntu-24.04
     if: github.event_name != 'pull_request'
       && (failure() || success())
