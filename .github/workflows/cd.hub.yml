@@ -210,9 +210,16 @@ jobs:
   # /hub:publish:brew
   # hub:publish:changelog v1
   changelog:
-    name: Changelog
+    name: Changelog (${{ matrix.owner }}/${{ matrix.repo }})
     needs: [ tag, links ]
+    if: ${{ !cancelled() && needs.tag.result == 'success' && needs.links.result == 'success' }}
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { owner: octolab, repo: changelog }
+          - { owner: octopot, repo: kamil.samigullin.info }
     steps:
       - name: Mint the catalog token
         id: catalog
@@ -220,16 +227,15 @@ jobs:
         with:
           client-id: ${{ secrets.OCTOLAB_RELEASER_CLIENT_ID }}
           private-key: ${{ secrets.OCTOLAB_RELEASER_KEY }}
-          owner: octolab
-          repositories: changelog
+          owner: ${{ matrix.owner }}
+          repositories: ${{ matrix.repo }}
       - name: Publish Changelog
         id: changelog
-        if: success()
         uses: octomation/changelog-action@1cf1b8e90ee61ee4738d890470eeff6db8a1467d # v0.5.0
         with:
           command: publish
           tag: ${{ needs.tag.outputs.tag }}
-          catalog-repository: octolab/changelog
+          catalog-repository: ${{ matrix.owner }}/${{ matrix.repo }}
           notes-url: https://indexit.octolab.org/changelog/{tag}/
           links: ${{ needs.links.outputs.links }}
           token: ${{ steps.catalog.outputs.token }}

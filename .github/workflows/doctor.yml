@@ -96,6 +96,16 @@ jobs:
           owner: octolab
           repositories: changelog
 
+      - name: Mint the personal changelog token
+        id: personal
+        if: (success() || failure()) && steps.preflight.outcome == 'success'
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.OCTOLAB_RELEASER_CLIENT_ID }}
+          private-key: ${{ secrets.OCTOLAB_RELEASER_KEY }}
+          owner: octopot
+          repositories: kamil.samigullin.info
+
       - name: Verify channel admission
         if: ${{ !cancelled() && steps.preflight.outcome == 'success' }}
         shell: bash
@@ -103,6 +113,7 @@ jobs:
           TAP_REPOSITORY: ${{ steps.preflight.outputs.tap-owner }}/${{ steps.preflight.outputs.tap-name }}
           BREW_TOKEN: ${{ steps.brew.outputs.token }}
           CHANGELOG_TOKEN: ${{ steps.changelog.outputs.token }}
+          PERSONAL_TOKEN: ${{ steps.personal.outputs.token }}
           INSTALL_TOKEN: ${{ steps.install.outputs.token }}
           SKILLS_TOKEN: ${{ steps.skills.outputs.token }}
           VANITY_TOKEN: ${{ steps.vanity.outputs.token }}
@@ -124,6 +135,7 @@ jobs:
           failed=0
           check "$TAP_REPOSITORY" PUB_BREW "$BREW_TOKEN" || failed=1
           check octolab/changelog PUB_CHANGELOG "$CHANGELOG_TOKEN" || failed=1
+          check octopot/kamil.samigullin.info PUB_CHANGELOG "$PERSONAL_TOKEN" || failed=1
           check octolab/install PUB_INSTALL "$INSTALL_TOKEN" || failed=1
           check octolab/skills PUB_SKILLS "$SKILLS_TOKEN" || failed=1
           check octolab/vanity PUB_VANITY "$VANITY_TOKEN" || failed=1

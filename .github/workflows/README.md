@@ -48,7 +48,7 @@ flowchart LR
 
 | Secret | Used by | Purpose |
 | --- | --- | --- |
-| `OCTOLAB_RELEASER_CLIENT_ID` | cd, Hubs, doctor | Client ID of the GitHub App "OctoLab Releaser" that publishes the five records in [Hubs](#hubs) |
+| `OCTOLAB_RELEASER_CLIENT_ID` | cd, Hubs, doctor | Client ID of the GitHub App "OctoLab Releaser" that publishes the six records in [Hubs](#hubs) |
 | `OCTOLAB_RELEASER_KEY` | cd, Hubs, doctor | Private key of that App |
 | `SLACK_WEBHOOK` | all but doctor and pulls | Notifications, optional |
 
@@ -62,7 +62,8 @@ Nothing here is stored in the repository, so a fresh repository or a fork needs 
 2. `OCTOLAB_RELEASER_CLIENT_ID` and `OCTOLAB_RELEASER_KEY`: the Client ID and a
    private key of the GitHub App "OctoLab Releaser", owned by `octolab`, with
    no webhook, Contents write and Variables read, installed
-   on `octolab/homebrew-tap`, `octolab/changelog`, `octolab/skills`, `octolab/vanity` and `octolab/install`, with Contents write and Variables read. Save both as secrets of the
+   on `octolab/homebrew-tap`, `octolab/changelog`, `octolab/skills`, `octolab/vanity`,
+   `octolab/install` and `octopot/kamil.samigullin.info`. Save both as secrets of the
    `octopot` organization available to this repository. The release itself
    uses the workflow token. `octolab/skills` registers the tool in its
    `ownership.yml`; the publisher verifies the repository through `PUB_SKILLS`.
@@ -137,12 +138,12 @@ flowchart LR
 
 ## Hubs
 
-[cd.hub.yml](cd.hub.yml) resolves the stable release and checks that its annotated tag is verified. Each link action describes the destination for the same tag. All five links must exist before any publisher runs. Each publisher receives the full list and drops its own record from the neighbors.
+[cd.hub.yml](cd.hub.yml) resolves the stable release and checks that its annotated tag is verified. Each link action describes the destination for the same tag. All five links must exist before any publisher runs. Each publisher receives the full list and drops links to its own catalog.
 
 | Job | What it publishes |
 | --- | --- |
 | Homebrew tap | The Formula and its catalog record, with shell completions and the macOS service. The installation remains `brew install --formula octolab/tap/indexit`. |
-| Changelog | The announcement with the published release note and four neighbor links. The optional Hugs thumbnail is omitted. |
+| Changelog | Independent announcements in `octolab/changelog` and `octopot/kamil.samigullin.info`. The first keeps four neighbors. The personal site keeps all five public links, including the OctoLab changelog. |
 | Installer | A POSIX installer derived from the tagged `.goreleaser.yml` and verified against the published release assets and checksums. |
 | Agent skill | The embedded skill for macOS and Linux in the catalog, compared by digest with the source at the tag. |
 | Go module | The vanity record and import discovery for the packages of `go.octolab.org/toolset/indexit`. |
@@ -150,6 +151,13 @@ flowchart LR
 The OctoLab Releaser App mints one token per destination. Configure Contents write, Variables read and the matching `PUB_*` admission entry for the source repository ID. The Hubs job in CI previews records using public access. The doctor verifies admission with each App token. The publishers repeat admission before writing.
 
 Retry a failed job from the original CD run with `gh run rerun <run-id> --failed`. A manual Hubs run takes an explicit stable `tag` or selects the newest stable release, with an optional `dry-run`. Pass `release-run-id` from CD when the tap lacks that version’s Formula and its artifact is still available. A repeated announcement keeps the existing record intact.
+
+To replay a stable release, run Hubs on `main` with its original tag. Review each decision in the dry run. For a missing announcement, expect `publish` for the missing destination and `unchanged` for the others. Check that the tap, skill and vanity tags exist before replaying. A publisher can restore a missing tag or refresh a changed catalog record.
+
+```sh
+gh workflow run cd.hub.yml --ref main -f tag=v0.4.3 -f dry-run=true
+gh workflow run cd.hub.yml --ref main -f tag=v0.4.3
+```
 
 The project publishes human and agent guide links through [`.github/hugs.json`](../hugs.json). The build does not sign or notarize the binary. The existing Homebrew service uses the same binary as the CLI.
 
@@ -211,7 +219,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-  doctor[compare with GitHub: default branch, workflows, Pages, site smoke test, go.octolab.org imports, secrets, tool pins, goreleaser config] --> preflight[check release secrets] --> token[mint the tap token] & catalog[mint the catalog token] & vanity[mint the vanity token] & installer[mint the installer token]
+  doctor[compare with GitHub: default branch, workflows, Pages, site smoke test, go.octolab.org imports, secrets, tool pins, goreleaser config] --> preflight[check release secrets] --> token[mint the tap token] & catalog[mint the catalog token] & vanity[mint the vanity token] & installer[mint the installer token] & changelogs[mint both changelog tokens]
 ```
 
 - Daily and manual: a Pages domain change triggers no workflow, so a site
@@ -223,10 +231,9 @@ flowchart LR
   a fresh runner hits it; `node .github/scripts/release.mjs vanity` checks
   only that.
 - The workflow token cannot list secrets, so they show as `unverified` there;
-  the preflight step checks the ones a release needs, and minting the tap and
-  catalog tokens proves the App is still installed on the tap, on
-  `octolab/skills`, on `octolab/vanity` and on `octolab/install` with write
-  access.
+  preflight checks the release credentials. Doctor mints a token for each
+  destination and verifies its publisher registry. Both changelogs must
+  admit the indexit repository ID through their own `PUB_CHANGELOG`.
   Locally, `gh` sees the organization secrets shared with the repository.
 
 ## caches
