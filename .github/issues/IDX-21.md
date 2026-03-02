@@ -36,4 +36,5 @@ Indexit was created from `go-tool` at `efe80d1`. Use `go-tool v1.2.2` as the ref
 - [x] Match the template Dependabot schedule, grouping and cooldown, including version updates for tools. A tools-only PR runs CI with the golangci-lint version in tools/go.mod without a second pin.
 - [x] The repository settings schema validates with the current CUE version and the CUE upgrade proposed in #172. Existing key and value constraints still apply.
 - [ ] Run Hugs readiness checks in CI for the Formula, changelog, installer, skill and Go module. Validate the working copy and catalog ownership without publishing.
+- [ ] Release stable tags through the reusable `cd.hub.yml` with one publisher per channel. Every publisher receives the same five links tied to the signed tag, and a missing link stops publication. A failed channel can be retried without rebuilding an immutable GitHub release. RC and snapshot builds leave the catalogs alone.
 - [ ] Reconcile local tool targets and release workflows with the template in subsequent changes. Validate release snapshots and publication channels while preserving the CLI, archive layout and Homebrew service contract.

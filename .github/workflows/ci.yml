@@ -5,7 +5,7 @@ on:
     branches: [ main ]
     paths:
       - '.github/workflows/ci.yml'
-      - '.github/workflows/cd.yml'
+      - '.github/workflows/cd*.yml'
       - '.goreleaser.yml'
       - 'README.md'
       - 'docs/content/changelog/**'
@@ -34,7 +34,7 @@ on:
     branches: [ main ]
     paths:
       - '.github/workflows/ci.yml'
-      - '.github/workflows/cd.yml'
+      - '.github/workflows/cd*.yml'
       - '.goreleaser.yml'
       - 'README.md'
       - 'docs/content/changelog/**'
@@ -276,7 +276,7 @@ jobs:
       # hub:check:install v1
       - name: Check install
         if: ${{ !cancelled() }}
-        uses: octomation/install-action@c6dd7d69429b2f4bfb6d6397e24e17f6bab6e5d8 # v0.4.0
+        uses: octomation/install-action@e9ae1af0278c55463413ce5d78d7c51d2f283d2c # v0.5.0
         with:
           command: check
           catalog-repository: octolab/install
@@ -303,11 +303,14 @@ jobs:
           echo "enabled=$enabled" >> "$GITHUB_OUTPUT"
       - name: Check skills
         if: ${{ !cancelled() && steps.skills-check.outputs.enabled == 'true' }}
-        uses: octomation/skills-action@c480ba13589258abcb090bd03493c4dc6cc0048c # v0.4.3
+        uses: octomation/skills-action@8cd8de170494f02393883a29004dad44610858d4 # v0.5.0
         with:
           command: check
           catalog-repository: octolab/skills
           tool: indexit
+          platforms: macos linux
+          embedded: true
+          guide: https://indexit.octolab.org/guide/agents/
       # /hub:check:skills
       # hub:check:vanity v1
       - name: Set up Go for vanity
@@ -318,7 +321,7 @@ jobs:
           cache: false
       - name: Check vanity
         if: ${{ !cancelled() }}
-        uses: octomation/vanity-action@45cf5bd1e76b59b7d067b9b1f4ff9b735d84bb0d # v0.3.0
+        uses: octomation/vanity-action@cd04b0a8e3ae470179bdee3d89cc14a9ec5eebaf # v0.4.0
         with:
           command: check
           catalog-repository: octolab/vanity

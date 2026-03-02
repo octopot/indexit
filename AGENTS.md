@@ -113,14 +113,13 @@ make doctor
   have no fixed version (`Fixed in: N/A`): `cd` installs the tools but doesn't
   scan them.
 - `doctor` is green: it mints the tap and catalog tokens from the OctoLab
-  Releaser App, which proves the App can publish to both. If the App, its
+  Releaser App and checks the admission variables with those tokens. If the App, its
   installations, the `OCTOLAB_RELEASER_*` secrets or `doctor.yml` changed
   since its last run, run it again:
   `make workflow-doctor REASON="before vX.Y.Z"` dispatches it on `main` and
   waits for the result; `REASON` is optional.
-- `ci` in `octolab/skills` is green, and its `catalog.json` registers
-  `indexit`: the publish action refuses an invalid catalog and an
-  unregistered tool.
+- `ci` in `octolab/skills` is green. Hubs checks the plugin name against
+  the catalog ownership and the publisher verifies `PUB_SKILLS`.
 - `make doctor` has no `fail`.
 
 On the candidate commit:
@@ -335,7 +334,7 @@ gh api repos/octolab/skills/commits/indexit--vX.Y.Z -q '.commit.verification.ver
 gh run list -R octolab/skills -w ci.install.yml -b indexit--vX.Y.Z -L 1
 ```
 
-- `cd` is green; for a prerelease, its skill job is skipped. If `gh run watch`
+- `cd` is green; for a prerelease, the Hubs workflow is skipped. If `gh run watch`
   says the run is not found, `cd` hasn't started yet: run the line again.
 - The release has the note's title and body, four archives and
   `checksums.txt`.
@@ -389,12 +388,12 @@ gh run list -R octolab/skills -w ci.install.yml -b indexit--vX.Y.Z -L 1
 - **A prerelease reached a stable channel** (*Latest* or the tap changed):
   restore the previous stable release as *Latest* and the Formula, then
   file an issue before the next candidate.
-- **Only the skill job failed**: the release and the Formula are out and stay.
-  Fix the cause, for example the App's installation on `octolab/skills` or
-  the tool's entry in its `catalog.json`, and run the failed job again:
-  `gh run rerun <run-id> --failed`.
-- **Anything else after the release exists**: it is frozen; ship the fix in
-  the next patch.
+- **A Hubs job failed after the release was published**: keep the release and
+  tag. Retry the failed job from the CD run. See
+  [Hubs](.github/workflows/README.md#hubs) for the Formula artifact and manual
+  recovery. An existing changelog announcement remains frozen.
+- **Other failures after the release exists**: the release stays frozen. Ship
+  a correction to the published artifacts in the next patch.
 
 ### 6. Self-control and cleanup
 

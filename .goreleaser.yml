@@ -16,9 +16,8 @@ archives:
 brews:
   - name: indexit
     ids: [indexit]
-    skip_upload: auto
-    commit_author:
-      use_github_app_token: true
+    # cd.hub.yml publishes the Formula after the GitHub release.
+    skip_upload: true
     description: CLI for indexing personal data.
     license: MIT
     directory: Formula
@@ -26,7 +25,6 @@ brews:
     repository:
       owner: octolab
       name: homebrew-tap
-      token: "{{ .Env.HOMEBREW_TAP_TOKEN }}"
     install: |
       bin.install "indexit"
       generate_completions_from_executable(bin/"indexit", "completion")
