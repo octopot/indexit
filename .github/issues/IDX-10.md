@@ -9,14 +9,14 @@ issueType: Feature
 labels: []
 assignees:
   - kamilsk
-milestone: null
+milestone: "[[IDX-M1]]"
 parent: null
 issueFields: {}
 state: OPEN
 stateReason: null
 duplicateOf: null
 createdAt: 2026-10-22T08:11:17Z
-updatedAt: 2026-10-22T08:11:42Z
+updatedAt: 2026-12-25T13:49:44Z
 lastEditedAt: null
 closedAt: null
 ---
