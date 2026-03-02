@@ -7,6 +7,8 @@ description: Install the indexit skill for Claude Code or Codex, keep it in step
 
 indexit ships an agent skill: instructions that teach Claude Code, Codex, and other coding agents to use it well. With the skill, an agent picks `fetch message` for exact links and `fetch messages` for history, reads one- and two-number `t.me` links correctly, leaves sign-in to you, and checks skipped and failed records before reporting success. Ask it to save a post as a note, and it embeds the post's photographs from the [local image service](/guide/local-images/), so they keep showing after the post is gone.
 
+For Apple Notes, the agent can help you choose filters and export by ID. Try asking it to show both notes titled Beacon in the offline demo and export the one in Studio as Markdown.
+
 The skill is written for one release of indexit and travels with it. Every binary carries the skill for its own version.
 
 ## Install it from the binary
@@ -18,7 +20,7 @@ indexit skill install --agent codex
 
 The skill goes to `~/.claude/skills/indexit` for Claude Code (or `$CLAUDE_CONFIG_DIR/skills/indexit`) and to `~/.agents/skills/indexit` for Codex. Add `--project` to install it into the current directory instead, for one repository only. This works offline and matches your binary exactly.
 
-Start a new agent session. Ask for `/indexit` in Claude Code or `$indexit` in Codex, or just describe what you want from Telegram: the agent loads the skill when it fits.
+Start a new agent session. Ask for `/indexit` in Claude Code or `$indexit` in Codex, or just describe what you want from Telegram or Apple Notes. the agent loads the skill when it fits.
 
 ## Keep it in step
 
@@ -53,7 +55,7 @@ The [octolab/skills](https://github.com/octolab/skills) catalog holds the skill 
 | Codex | `codex plugin marketplace add octolab/skills`, then `codex plugin add indexit@octolab` | `codex plugin marketplace upgrade octolab` |
 | Any, with the [skills CLI](https://skills.sh/) | `npx skills add octolab/skills --skill indexit -a claude-code -a codex -g` | `npx skills update` |
 
-The catalog follows the latest release, so an update can bring a skill newer than your binary. Each release is also tagged `indexit--v0.4.3` in the catalog: `npx skills add 'octolab/skills#indexit--v0.4.3' --skill indexit` stays on that release. A `#indexit--v0.4.3` suffix on `claude plugin marketplace add` pins the whole catalog.
+The catalog follows the latest release, so an update can bring a skill newer than your binary. Each release is also tagged `indexit--v0.5.0` in the catalog: `npx skills add 'octolab/skills#indexit--v0.5.0' --skill indexit` stays on that release. A `#indexit--v0.5.0` suffix on `claude plugin marketplace add` pins the whole catalog.
 
 To try unreleased changes, `npx skills add octopot/indexit` takes the skill from the main branch of the indexit repository.
 

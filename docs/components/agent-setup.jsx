@@ -4,7 +4,7 @@ import { useState } from 'react'
 
 export function AgentSetup({ url }) {
   const [status, setStatus] = useState('')
-  const prompt = `Read ${url} and help me set up indexit, connect my Telegram account, and explore a conversation I choose. Guide me through any steps I need to do myself.`
+  const prompt = `Read ${url} and help me set up indexit, then help me explore Apple Notes or Telegram. Ask which source I want to use first. Guide me through any steps I need to do myself.`
 
   async function copy() {
     try {

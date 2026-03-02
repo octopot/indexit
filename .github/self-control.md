@@ -10,12 +10,12 @@ is proven or moved into an issue; a release adds the checks it leaves open
 
 ### Apple exports
 
-- [ ] **Before v0.5.0**, compare a real iPhone export read as ZIP and as
+- [ ] **Before v0.5.3**, compare a real iPhone export read as ZIP and as
   extracted XML ([IDX-19](issues/IDX-19.md)). Match catalog counts and check
   one familiar measurement, unit, source, timestamp and Markdown output.
   Reproduce any mismatch with synthetic data and fix the reader before
   release. Keep personal exports private.
-- [ ] **Before v0.5.0 and after macOS changes**, compare the folder and
+- [ ] **Before v0.5.2 and after macOS changes**, compare the folder and
   recording counts with Voice Memos after sync ([IDX-18](issues/IDX-18.md)).
   Verify a copied M4A against the source and the Markdown checksum. Compare
   the duration and content of an edited recording with the app's export.

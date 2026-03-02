@@ -11,14 +11,15 @@ description: >-
   browse and export Apple Notes, or troubleshoot an indexit command.
 license: MIT
 compatibility: >-
-  Requires the indexit binary >=0.4.3 <0.5.0 on macOS or Linux. Telegram
+  Requires the indexit binary >=0.5.0 <0.6.0 on macOS or Linux. Telegram
   commands need network access, the user's Telegram API credentials and an
-  authorized user session.
+  authorized user session. Reading Apple Notes requires macOS and Automation
+  permission. The Notes demo works offline on both platforms.
 metadata:
   author: octopot
-  version: "0.4.3"
+  version: "0.5.0"
   tool: indexit
-  tool-version-range: ">=0.4.3 <0.5.0"
+  tool-version-range: ">=0.5.0 <0.6.0"
 ---
 
 # indexit
@@ -29,7 +30,7 @@ Automation on macOS and has an offline demo on macOS and Linux.
 
 ## 1. Check the binary first
 
-This skill describes indexit `>=0.4.3 <0.5.0`. Before anything else:
+This skill describes indexit `>=0.5.0 <0.6.0`. Before anything else:
 
 1. Run `indexit version`.
 2. Compare the version with that range.

@@ -6,11 +6,11 @@ number: 2
 url: https://github.com/octopot/indexit/milestone/2
 title: "M2: Choose what to export from your Apple apps"
 state: OPEN
-openIssueCount: 4
-closedIssueCount: 0
+openIssueCount: 3
+closedIssueCount: 1
 dueOn: null
 createdAt: 2026-12-25T13:30:39Z
-updatedAt: 2026-12-25T13:38:55Z
+updatedAt: 2026-12-25T16:14:53Z
 closedAt: null
 ---
 
@@ -31,7 +31,7 @@ Delivery starts with v0.5.0.
 
 ## Issues
 
-- [ ] [[IDX-16]] — apple: browse and export Notes
+- [x] [[IDX-16]] — apple: browse and export Notes
 - [ ] [[IDX-17]] — apple: browse and export Reminders
 - [ ] [[IDX-18]] — apple: browse and export Voice Memos
 - [ ] [[IDX-19]] — apple: browse and export Apple Health

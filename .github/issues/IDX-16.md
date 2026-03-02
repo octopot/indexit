@@ -12,13 +12,13 @@ assignees:
 milestone: "[[IDX-M2]]"
 parent: null
 issueFields: {}
-state: OPEN
-stateReason: null
+state: CLOSED
+stateReason: COMPLETED
 duplicateOf: null
 createdAt: 2026-12-25T13:31:00Z
-updatedAt: 2026-12-25T13:38:36Z
-lastEditedAt: 2026-12-25T13:38:36Z
-closedAt: null
+updatedAt: 2026-12-25T16:16:35Z
+lastEditedAt: 2026-12-25T16:16:35Z
+closedAt: 2026-12-25T16:14:52Z
 ---
 
 # apple: browse and export Notes
