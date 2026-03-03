@@ -55,7 +55,6 @@ Browse your data and pass selected records to another tool. Each milestone cover
 > state: OPEN
 
 - [ ] [[IDX-21]] — ci: align workflow and tool checks with Typical Go
-- [ ] [[IDX-18]] — apple: browse and export Voice Memos
 
 ## Idle
 
@@ -84,6 +83,7 @@ Browse your data and pass selected records to another tool. Each milestone cover
 - [x] [[IDX-15]] — test: make the dashboard and stats tests independent of the clock and the disk
 - [x] [[IDX-16]] — apple: browse and export Notes
 - [x] [[IDX-17]] — apple: browse and export Reminders
+- [x] [[IDX-18]] — apple: browse and export Voice Memos
 
 ## Won't do
 

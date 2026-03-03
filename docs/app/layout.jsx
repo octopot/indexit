@@ -8,7 +8,7 @@ import { groupReleases } from '../navigation.mjs'
 
 export const metadata = {
   title: { default: 'indexit — Your Telegram. Your data.', template: '%s · indexit' },
-  description: 'Export Telegram conversations and photos, or save selected Apple Notes and Reminders as Markdown on macOS.',
+  description: 'Export Telegram conversations, Apple Notes and Reminders, or copy Voice Memos for transcription.',
   metadataBase: new URL(siteUrl),
   icons: { icon: `${process.env.BASE_PATH || ''}/icon.svg` },
 }

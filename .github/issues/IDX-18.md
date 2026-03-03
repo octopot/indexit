@@ -12,13 +12,13 @@ assignees:
 milestone: "[[IDX-M2]]"
 parent: null
 issueFields: {}
-state: OPEN
-stateReason: null
+state: CLOSED
+stateReason: COMPLETED
 duplicateOf: null
 createdAt: 2026-12-25T13:31:08Z
-updatedAt: 2026-12-25T13:38:41Z
-lastEditedAt: 2026-12-25T13:38:41Z
-closedAt: null
+updatedAt: 2026-12-25T18:02:08Z
+lastEditedAt: 2026-12-25T18:02:00Z
+closedAt: 2026-12-25T18:02:08Z
 ---
 
 # apple: browse and export Voice Memos

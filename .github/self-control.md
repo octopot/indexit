@@ -15,11 +15,15 @@ is proven or moved into an issue; a release adds the checks it leaves open
   one familiar measurement, unit, source, timestamp and Markdown output.
   Reproduce any mismatch with synthetic data and fix the reader before
   release. Keep personal exports private.
-- [ ] **Before v0.5.2 and after macOS changes**, compare the folder and
-  recording counts with Voice Memos after sync ([IDX-18](issues/IDX-18.md)).
-  Verify a copied M4A against the source and the Markdown checksum. Compare
-  the duration and content of an edited recording with the app's export.
-  If they differ, document the limitation and use the Finder export.
+- [ ] **When an edited Voice Memo is available**, compare the same recording
+  copied by indexit and dragged from Voice Memos to Finder
+  ([IDX-18](issues/IDX-18.md)). Check the duration and listen at the cut
+  points. Re-encoding can change the checksum. If the copy contains audio
+  removed in the app, use the Finder export and record the difference.
+- [ ] **After macOS changes**, compare folder and recording counts with
+  Voice Memos after sync ([IDX-18](issues/IDX-18.md)). Check a copied M4A
+  against the source bytes and the checksum in its Markdown note. If they
+  differ, use a Finder export and investigate the catalog reader.
 
 ### Release build cache ([IDX-6](issues/IDX-6.md), #105)
 

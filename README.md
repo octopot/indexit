@@ -2,9 +2,9 @@
 > 
 > It's all indexed.
 
-**Telegram, Apple Notes and Reminders in your terminal.**
+**Telegram, Apple Notes, Reminders and Voice Memos in your terminal.**
 
-Export Telegram conversations, photos and files on macOS or Linux. On macOS, browse Apple Notes and Reminders and save selected notes or tasks as Markdown. All three sources work with the bundled skill for coding agents.
+Export Telegram conversations, photos and files on macOS or Linux. On macOS, browse Apple Notes and Reminders and save selected notes or tasks as Markdown. Copy Voice Memos from your Mac library or a folder of recordings for transcription. All four sources work with the bundled skill for coding agents.
 
 ## Install
 
@@ -15,7 +15,7 @@ brew install --formula octolab/tap/indexit
 indexit version
 ```
 
-For Linux or a manual installation, download a [v0.5.1 release archive](https://github.com/octopot/indexit/releases/tag/v0.5.1) for your platform. Ready-to-run binaries are available for macOS and Linux on `amd64` and `arm64`; Go is not required. See the [installation steps](docs/content/quick-start.mdx#1-install-indexit), including the [official installer](https://install.octolab.org/indexit).
+For Linux or a manual installation, download a [v0.5.2 release archive](https://github.com/octopot/indexit/releases/tag/v0.5.2) for your platform. Ready-to-run binaries are available for macOS and Linux on `amd64` and `arm64`; Go is not required. See the [installation steps](docs/content/quick-start.mdx#1-install-indexit), including the [official installer](https://install.octolab.org/indexit).
 
 ## Quick start
 
@@ -37,6 +37,14 @@ indexit apple reminders export --demo --list studio --status open -f markdown
 indexit tui apple reminders --demo
 ```
 
+Try [Apple Voice Memos](docs/content/guide/apple/memos.mdx) with fictional metadata. Compare the two interviews and inspect the longer recording.
+
+```sh
+indexit apple memos list --demo --query Atlas -f tsv
+indexit apple memos show --demo --id m1
+indexit tui apple memos --demo
+```
+
 For Telegram, set up your API credentials and replace the example channel with your own.
 
 ```sh
@@ -54,7 +62,7 @@ In fx, expand a message, press `/` to search its contents, or `@` to find a fiel
 - [Messages](docs/content/guide/telegram/messages.mdx) — history, date windows, and exact links.
 - [Topics & media](docs/content/guide/telegram/media.mdx) — bring a trip archive home.
 - [Local image service](docs/content/guide/telegram/local-images.mdx) — photographs that keep showing in your notes.
-- [v0.5.1 release notes](docs/content/changelog/v0.5.1.md) — browse and export Apple Reminders.
+- [v0.5.2 release notes](docs/content/changelog/v0.5.2.md) — copy Voice Memos for transcription.
 
 ## Development
 

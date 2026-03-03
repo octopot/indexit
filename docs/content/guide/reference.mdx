@@ -5,7 +5,7 @@ description: A compact reference for indexit commands, flags, Telegram addresses
 
 # The essentials, in one place
 
-Use `indexit <command> --help` for help at any level. All examples describe the current v0.5.1 feature set.
+Use `indexit <command> --help` for help at any level. All examples describe the current v0.5.2 feature set.
 
 ## Commands
 
@@ -25,7 +25,18 @@ Use `indexit <command> --help` for help at any level. All examples describe the 
 | `indexit apple reminders export` | Write full records to stdout or one new file per reminder |
 | `indexit tui apple reminders` | Search, inspect and mark reminders for export |
 
-See [Apple Notes](/guide/apple/notes/) and [Apple Reminders](/guide/apple/reminders/) for Automation access on macOS. Add `--demo` to try these commands offline on macOS or Linux.
+| Apple Voice Memos command | Purpose |
+| --- | --- |
+| `indexit apple memos folders` | Show folders, including empty ones. Also available as `lists` |
+| `indexit apple memos tree` | Show folders and their recordings |
+| `indexit apple memos list` | Filter recordings by title, date, folder or availability |
+| `indexit apple memos show --id ID` | Inspect one recording’s metadata |
+| `indexit apple memos export` | Write metadata, copy audio or save both with linked Markdown notes |
+| `indexit tui apple memos` | Browse folders, inspect recordings and mark a selection for export |
+
+[Apple Notes](/guide/apple/notes/) and [Apple Reminders](/guide/apple/reminders/) use Automation on macOS. [Apple Voice Memos](/guide/apple/memos/) reads the local Mac library in read-only mode or a folder of recordings with `--source DIR` on macOS or Linux.
+
+Add `--demo` to try Apple commands offline on either platform. The Voice Memos demo includes metadata only.
 
 | Command prefix: `indexit telegram` | Purpose |
 | --- | --- |
