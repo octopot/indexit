@@ -24,7 +24,7 @@ export async function generateMetadata({ params }) {
   }
 }
 
-const Wrapper = useMDXComponents().wrapper
+const { wrapper: Wrapper, h1: H1 } = useMDXComponents()
 
 export default async function Page({ params }) {
   const resolvedParams = await params
@@ -32,7 +32,12 @@ export default async function Page({ params }) {
 
   return (
     <Wrapper toc={toc} metadata={metadata} sourceCode={sourceCode}>
-      <Content params={resolvedParams} />
+      <Content params={resolvedParams} components={{
+        h1: props => <div className="page-head">
+          <H1 {...props} />
+          <p>{metadata.description}</p>
+        </div>,
+      }} />
     </Wrapper>
   )
 }

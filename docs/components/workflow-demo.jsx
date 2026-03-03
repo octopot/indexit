@@ -18,7 +18,7 @@ function Frame({ name, command, children, footer }) {
   }
 
   return <div className="workflow-terminal">
-    <div className="workflow-title"><span><span aria-hidden="true">● ● ●</span> {name}</span><span>TRY IT HERE</span></div>
+    <div className="workflow-title"><span>{name}</span><span>Try it here</span></div>
     <div className="workflow-command-row">
       <pre className="workflow-command"><span aria-hidden="true">$ </span>{command}</pre>
       <button type="button" className="workflow-copy" aria-label={`Copy ${name} command`} onClick={copyCommand}>{copyStatus === 'copied' ? 'Copied' : 'Copy'}</button>
@@ -111,7 +111,7 @@ export function FzfDemo() {
 export function WorkflowDemo() {
   const [mode, setMode] = useState('fx')
   return <div className="workflow-demo">
-    <div className="workflow-switch" role="group" aria-label="Choose an interactive example"><button type="button" aria-pressed={mode === 'fx'} onClick={() => setMode('fx')}>01 <b>Explore with fx</b></button><button type="button" aria-pressed={mode === 'fzf'} onClick={() => setMode('fzf')}>02 <b>Find with fzf</b></button></div>
+    <div className="workflow-switch" role="group" aria-label="Choose an interactive example"><button type="button" aria-pressed={mode === 'fx'} onClick={() => setMode('fx')}><b>Explore with fx</b></button><button type="button" aria-pressed={mode === 'fzf'} onClick={() => setMode('fzf')}><b>Find with fzf</b></button></div>
     {mode === 'fx' ? <FxDemo /> : <FzfDemo />}
   </div>
 }
