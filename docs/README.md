@@ -1,6 +1,6 @@
 # indexit documentation
 
-An English, use-case-led site for the v0.5.2 feature set, built on the existing Nextra 4 / Next.js stack.
+An English site with a promotional home page, guides and releases for the v0.5.2 feature set, built on the existing Nextra 4 / Next.js stack.
 
 ## Run locally
 
@@ -36,7 +36,10 @@ Static output is written to `docs/dist/`. `SITE_URL` is required; add `BASE_PATH
 
 | Location | Purpose |
 | --- | --- |
-| `content/index.mdx` | Product introduction and paths into the guides |
+| `content/index.mdx` | Title and description of the home page |
+| `components/home/` | Sections of the home page and their styles in `home.css` |
+| `components/home/data.mjs` | Sample records, commands and the list of sources with their status |
+| `components/brand.jsx` | The mark and the wordmark |
 | `components/workflow-demo.jsx` | Interactive fx and fzf illustrations using fictional sample data |
 | `components/demo-data.mjs` | Sample records and simple matching helpers for the illustrations |
 | `content/quick-start.mdx` | Agent setup entry point and manual quick start |
@@ -64,7 +67,7 @@ Static output is written to `docs/dist/`. `SITE_URL` is required; add `BASE_PATH
 | `content/changelog/v0.1.0.md` | First stable release notes |
 | `content/**/_meta.js` | Navigation order and labels |
 | `navigation.mjs` | Release groups in the sidebar; keeps published release URLs unchanged |
-| `app/globals.css` | Shared colors, responsive layouts, and landing page styles |
+| `app/globals.css` | Shared colors and type, guides, releases and the footer |
 | `app/layout.jsx` | Site identity and Nextra theme |
 | `app/[[...mdxPath]]/page.jsx` | Page-specific titles and social metadata |
 | `public/` | Favicon, social preview (see [below](#social-preview-image)) and illustrations in `images/` |
@@ -74,6 +77,18 @@ The public origin in metadata comes from `SITE_URL` (see `site.mjs`); the Pages 
 Quick start lives at `/quick-start/`. Each data source has a folder under `content/guide/` and its own `_meta.js` for page labels and order. Register the folder in `content/guide/_meta.js` under Data sources. Keep shared pages under Using indexit. For example, `content/guide/apple/notes.mdx` appears as Apple → Notes at `/guide/apple/notes/`. When moving a page, update links throughout the site, including older changelog entries.
 
 Changelog is a section of the same sidebar, with All releases first. `navigation.mjs` groups release pages into expandable `v0.1.x`, `v0.2.x`, and later branches, newest first. Add each release note and its label to `content/changelog/_meta.js` as before; the version group is created automatically. A prerelease note, such as `v0.3.0-rc1`, is not grouped: add it with `display: 'hidden'`, so its page exists for the GitHub release but the sidebar shows stable releases only. Keep the notes at `content/changelog/{tag}.md` so published links and the release workflow stay valid. Top-level navbar links use separate `type: 'page'` aliases; content folders use `display: 'children'` to keep the full sidebar available across guides and releases.
+
+## Design
+
+The home page tells one story: your life is spread over other people's clouds, and indexit brings it home. Every effect carries a part of it. Lightning takes a record out of the clouds and down to your computer, scattered records of ten apps become one day, a slice of all apps gathers for an agent, and a deleted message stays on the disk. The page ends in the warm light of a sunrise. The mark is an i whose stem is a bolt.
+
+- The home page is dark in both themes. Guides and releases are quiet: one text color, one muted color, hairlines and blue links. Their colors are variables at the top of `app/globals.css`.
+- Mona Sans sets the text, Geist Mono the commands. They come from the `@fontsource-variable` packages, so the build needs no font service.
+- `components/home/storm.mjs` draws the clouds in WebGL2 and the bolts on a 2D canvas, without dependencies. It rests out of view. Without WebGL2 a gradient takes its place. Keep the strikes at least a second apart: fast flashes are unsafe for some people.
+- The page reads without JavaScript. `prefers-reduced-motion` gives one still frame of the sky, the assembled day and no autoplay.
+- Commands on the home page run as written with `--demo`, except Telegram, which needs an account. Check them when the CLI changes.
+
+`components/home/data.mjs` holds the sources, the example questions and the commands. A source has one of three states: `ready`, `building` and `planned`. Move it to `ready` in the release that ships it, and name it in the note under the examples in `components/home/hero.jsx`.
 
 ## Social preview image
 

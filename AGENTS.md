@@ -197,7 +197,8 @@ Then, in the same release commit:
 - `changelog/_meta.js`: the new entry on top, `'vX.Y.Z': 'vX.Y.Z — Slogan.'`.
 - `changelog/index.mdx`: a new card `vX.Y.Z · LATEST`; the previous one
   becomes `· STABLE`.
-- `docs/content/index.mdx`: description, release pill, release band, scope note.
+- `docs/components/home/data.mjs`: a source the release ships becomes `ready`
+  with a link to its guide. The home page takes the version from `_meta.js`.
 - The current version in `README.md`, `docs/README.md`, both quick starts
   (archive names included) and all guides under `docs/content/guide/`,
   including catalog tags such as `indexit--vX.Y.Z`. In the content table of
