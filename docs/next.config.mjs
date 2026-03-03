@@ -1,4 +1,7 @@
 import nextra from 'nextra'
+import { writeAgentFiles } from './agent-files.mjs'
+
+writeAgentFiles()
 
 const withNextra = nextra({ defaultShowCopyCode: true })
 const staticExport = process.env.TARGET === 'static'

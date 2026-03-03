@@ -162,6 +162,7 @@ Write `docs/content/changelog/vX.Y.Z.md`; it becomes the GitHub release:
 ---
 title: vX.Y.Z — Slogan.
 description: "One sentence on what changed for the user."
+date: "YYYY-MM-DD"
 ---
 
 # vX.Y.Z — Slogan.
@@ -177,6 +178,7 @@ Lead paragraph: what the release does, in terms of commands and results.
 **Upgrade:** on macOS, run `brew update` followed by `brew upgrade --formula octolab/tap/indexit`. For a manual installation, use a [vX.Y.Z release archive](https://github.com/octopot/indexit/releases/tag/vX.Y.Z). Run `indexit version` to check the installed version.
 ```
 
+- `date` is the day the release is published, in UTC.
 - English; a short slogan ending with a period ("One message, one entry.").
 - Only what users get: behavior and Telegram compatibility, no docs, tools or
   CI/CD. Explain jargon in user terms; no comparisons to release candidates.

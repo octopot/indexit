@@ -44,7 +44,9 @@ Static output is written to `docs/dist/`. `SITE_URL` is required; add `BASE_PATH
 | `components/demo-data.mjs` | Sample records and simple matching helpers for the illustrations |
 | `content/quick-start.mdx` | Agent setup entry point and manual quick start |
 | `public/quick-start.md` | Plain Markdown instructions for agents; keep commands in sync with the quick start |
-| `components/agent-setup.jsx` | Copyable prompt linking to the agent instructions at the configured site URL |
+| `components/agent-setup.jsx`, `agent-prompt.mjs` | Copyable prompt linking to the agent instructions at the configured site URL |
+| `agent-files.mjs` | Files for agents, written before each build (see [below](#files-for-agents)) |
+| `release.mjs` | The current release, read from `content/changelog/_meta.js` |
 | `content/guide/` | Source navigation, coding agents, and the CLI reference |
 | `content/guide/telegram/` | Telegram account setup, workflows, and troubleshooting |
 | `content/guide/apple/` | Apple Notes, Reminders and Voice Memos |
@@ -69,7 +71,7 @@ Static output is written to `docs/dist/`. `SITE_URL` is required; add `BASE_PATH
 | `navigation.mjs` | Release groups in the sidebar; keeps published release URLs unchanged |
 | `app/globals.css` | Shared colors and type, guides, releases and the footer |
 | `app/layout.jsx` | Site identity and Nextra theme |
-| `app/[[...mdxPath]]/page.jsx` | Page-specific titles and social metadata |
+| `app/[[...mdxPath]]/page.jsx` | Page heading, titles, structured data and social metadata |
 | `public/` | Favicon, social preview (see [below](#social-preview-image)) and illustrations in `images/` |
 
 The public origin in metadata comes from `SITE_URL` (see `site.mjs`); the Pages workflow sets it from the Pages configuration. Internal links use Next.js/Nextra and keep the configured base path.
@@ -89,6 +91,12 @@ The home page tells one story: your life is spread over other people's clouds, a
 - Commands on the home page run as written with `--demo`, except Telegram, which needs an account. Check them when the CLI changes.
 
 `components/home/data.mjs` holds the sources, the example questions and the commands. A source has one of three states: `ready`, `building` and `planned`. Move it to `ready` in the release that ships it, and name it in the note under the examples in `components/home/hero.jsx`.
+
+## Files for agents
+
+`agent-files.mjs` runs when Next.js loads its config and writes to `public/`: `index.md` and `index.json` beside every page, `page.schema.json`, `llms.txt`, `robots.txt`, `sitemap.xml` and `feed.xml`. Git ignores them. They come from `content/`, so edit the page and build again. A new component in a guide needs its Markdown form in `toMarkdown`. The list under “Stop and ask if” in `public/quick-start.md` also goes into `quick-start/index.json`.
+
+Dates come from `date` in the front matter of the release notes, the day the release was published. Commit dates are not used.
 
 ## Social preview image
 

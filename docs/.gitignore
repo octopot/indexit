@@ -4,3 +4,13 @@
 # generated files
 /.next/
 /dist/
+/public/guide/
+/public/changelog/
+/public/quick-start/
+/public/index.md
+/public/index.json
+/public/page.schema.json
+/public/llms.txt
+/public/robots.txt
+/public/sitemap.xml
+/public/feed.xml

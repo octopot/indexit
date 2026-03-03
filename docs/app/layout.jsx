@@ -30,6 +30,7 @@ export default async function RootLayout({ children }) {
   return (
     <html lang="en" dir="ltr" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <Head color={{ hue: 226, saturation: { light: 74, dark: 100 }, lightness: { light: 46, dark: 78 } }} backgroundColor={{ light: 'rgb(255, 255, 255)', dark: 'rgb(8, 9, 11)' }}>
+        <link rel="describedby" type="text/plain" href={`${siteUrl}llms.txt`} />
       </Head>
       <body>
         <Layout
@@ -38,7 +39,7 @@ export default async function RootLayout({ children }) {
           docsRepositoryBase="https://github.com/octopot/indexit/tree/main/docs"
           footer={<Footer><div className="site-footer">
             <p className="footer-word"><Wordmark /></p>
-            <p><a href="https://github.com/octopot/indexit">GitHub</a></p>
+            <p><a href={`${siteUrl}llms.txt`}>llms.txt</a> <a href={`${siteUrl}feed.xml`}>Release feed</a> <a href="https://github.com/octopot/indexit">GitHub</a></p>
             <p>MIT © {new Date().getFullYear()} <a href="https://www.octolab.org">OctoLab</a></p>
           </div></Footer>}
           search={null}
