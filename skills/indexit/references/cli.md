@@ -93,6 +93,120 @@ Flags:
 - `--limit int`: maximum notes in tree order (0 for all)
 - `--query string`: case-insensitive title substring
 
+## indexit apple reminders
+
+Browse and export Apple Reminders on macOS
+
+```text
+indexit apple reminders [command]
+```
+
+## indexit apple reminders export
+
+Write full reminders to stdout or separate files
+
+```text
+indexit apple reminders export [flags]
+```
+
+Flags:
+
+- `--account string`: exact account name or ID
+- `--demo`: use sample data without opening Reminders
+- `--due string`: local day: today, tomorrow, YYYY-MM-DD, overdue (open only), scheduled, none
+- `--flagged`: only flagged reminders
+- `-f, --format string`: output format [jsonl markdown text] (default "jsonl")
+- `--frontmatter`: include YAML metadata in Markdown (default true)
+- `--id string`: exact reminder ID
+- `--limit int`: maximum matches in tree order (0 for all)
+- `--list string`: exact list name or ID, including nested lists
+- `-o, --output string`: directory for new files, one per reminder (defaults to markdown)
+- `--priority string`: priority: high, medium, low, none
+- `--query string`: case-insensitive title substring
+- `--status string`: completion status: all, open, done (default "all")
+- `--timeout duration`: maximum time to read Reminders (0 disables) (default 3m0s)
+
+## indexit apple reminders list
+
+Filter reminder metadata for fx or fzf
+
+```text
+indexit apple reminders list [flags]
+```
+
+Flags:
+
+- `--account string`: exact account name or ID
+- `--demo`: use sample data without opening Reminders
+- `--due string`: local day: today, tomorrow, YYYY-MM-DD, overdue (open only), scheduled, none
+- `--flagged`: only flagged reminders
+- `-f, --format string`: output format [jsonl tsv] (default "jsonl")
+- `--id string`: exact reminder ID
+- `--limit int`: maximum matches in tree order (0 for all)
+- `--list string`: exact list name or ID, including nested lists
+- `--priority string`: priority: high, medium, low, none
+- `--query string`: case-insensitive title substring
+- `--status string`: completion status: all, open, done (default "all")
+- `--timeout duration`: maximum time to read Reminders (0 disables) (default 3m0s)
+
+## indexit apple reminders lists
+
+List accounts and their lists, including empty lists
+
+```text
+indexit apple reminders lists [flags]
+```
+
+Flags:
+
+- `--account string`: exact account name or ID
+- `--demo`: use sample data without opening Reminders
+- `-f, --format string`: output format [jsonl tsv] (default "jsonl")
+- `--list string`: exact list name or ID, including nested lists
+- `--timeout duration`: maximum time to read Reminders (0 disables) (default 3m0s)
+
+## indexit apple reminders show
+
+Read one complete reminder by --id
+
+```text
+indexit apple reminders show [flags]
+```
+
+Flags:
+
+- `--demo`: use sample data without opening Reminders
+- `-f, --format string`: output format [text jsonl markdown] (default "text")
+- `--frontmatter`: include YAML metadata in Markdown (default true)
+- `--id string`: exact reminder ID
+- `--timeout duration`: maximum time to read Reminders (0 disables) (default 3m0s)
+
+## indexit apple reminders tree
+
+Show the hierarchy exposed by Reminders
+
+```text
+indexit apple reminders tree [flags]
+```
+
+Flags:
+
+- `--account string`: exact account name or ID
+- `--demo`: use sample data without opening Reminders
+- `-d, --dirs-only`: show only accounts and lists
+- `--due string`: local day: today, tomorrow, YYYY-MM-DD, overdue (open only), scheduled, none
+- `--flagged`: only flagged reminders
+- `-f, --format string`: output format [text jsonl] (default "text")
+- `--id string`: exact reminder ID
+- `--ids`: include IDs in text output
+- `-L, --level int`: depth (accounts at 1, 0 for all)
+- `--limit int`: maximum matches in tree order (0 for all)
+- `--list string`: exact list name or ID, including nested lists
+- `--priority string`: priority: high, medium, low, none
+- `--query string`: case-insensitive title substring
+- `--status string`: completion status: all, open, done (default "all")
+- `--timeout duration`: maximum time to read Reminders (0 disables) (default 3m0s)
+
 ## indexit service
 
 Manage the local photograph service
@@ -470,6 +584,31 @@ Flags:
 - `--limit int`: maximum notes in tree order (0 for all)
 - `-o, --output string`: directory for one new file per note (defaults to markdown)
 - `--query string`: case-insensitive title substring
+
+## indexit tui apple reminders
+
+Explore Apple Reminders and export a selection
+
+```text
+indexit tui apple reminders [flags]
+```
+
+Flags:
+
+- `--account string`: exact account name or ID
+- `--demo`: use sample data without opening Reminders
+- `--due string`: local day: today, tomorrow, YYYY-MM-DD, overdue (open only), scheduled, none
+- `--flagged`: only flagged reminders
+- `-f, --format string`: output format [jsonl markdown text] (default "jsonl")
+- `--frontmatter`: include YAML metadata in Markdown (default true)
+- `--id string`: exact reminder ID
+- `--limit int`: maximum matches in tree order (0 for all)
+- `--list string`: exact list name or ID, including nested lists
+- `-o, --output string`: directory for new files, one per reminder (defaults to markdown)
+- `--priority string`: priority: high, medium, low, none
+- `--query string`: case-insensitive title substring
+- `--status string`: completion status: all, open, done (default "all")
+- `--timeout duration`: maximum time to read Reminders (0 disables) (default 3m0s)
 
 ## indexit version
 

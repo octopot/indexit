@@ -39,12 +39,12 @@ Both accounts have a Studio list. Selecting its iCloud ID returns Print the atla
 
 ## Acceptance criteria
 
-- [ ] Read Reminders on macOS through Automation without edits. Show accounts, empty lists and the list and reminder parent links the app exposes. Distinguish duplicate names by ID.
-- [ ] Include completed and undated items by default. Filter by account, list, ID, title, completion, due date, flag and priority. Preserve date-only deadlines and keep alerts separate.
-- [ ] Show a reminder and its notes by ID. Offer JSONL for fx and ID-first TSV for fzf.
-- [ ] Export full records to stdout or new individual files, including Markdown with optional YAML front matter. Never overwrite existing files.
-- [ ] In `indexit tui apple reminders --demo`, search, inspect, mark and export reminders offline. Only the export goes to stdout.
-- [ ] Explain access, date precision, export fields and hierarchy limits in the guide.
+- [x] Read Reminders on macOS through Automation without edits. Show accounts, empty lists and the list and reminder parent links the app exposes. Distinguish duplicate names by ID.
+- [x] Include completed and undated items by default. Filter by account, list, ID, title, completion, due date, flag and priority. Preserve date-only deadlines and keep alerts separate.
+- [x] Show a reminder and its notes by ID. Offer JSONL for fx and ID-first TSV for fzf.
+- [x] Export full records to stdout or new individual files, including Markdown with optional YAML front matter. Never overwrite existing files.
+- [x] In `indexit tui apple reminders --demo`, search, inspect, mark and export reminders offline. Only the export goes to stdout.
+- [x] Explain access, date precision, export fields and hierarchy limits in the guide.
 
 ## Out of scope
 

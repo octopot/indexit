@@ -2,6 +2,7 @@ export default {
   workflows: { type: 'separator', title: 'Make it useful' },
   explore: 'Explore & find',
   'apple-notes': 'Apple Notes',
+  'apple-reminders': 'Apple Reminders',
   peers: 'Describe channels & groups',
   messages: 'Explore conversations',
   media: 'Save topics & media',

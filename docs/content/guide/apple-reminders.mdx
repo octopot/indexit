@@ -1,0 +1,79 @@
+---
+title: Apple Reminders
+description: Browse lists, find reminders by due date or status and export a selection to Markdown or JSONL.
+---
+
+# Apple Reminders
+
+Check `indexit apple reminders --help` for support in your build. Try the examples with fictional data on macOS or Linux. Remove `--demo` for your library on macOS. Allow the calling terminal to control Reminders in System Settings → Privacy & Security → Automation. No Telegram login is needed.
+
+## Find a list
+
+```sh
+indexit apple reminders tree --demo -d --ids
+```
+
+```text
+Reminders
+├── iCloud/  [cloud]
+│   ├── Archive/  [empty]
+│   ├── Field/  [trip]
+│   └── Studio/  [studio]
+└── On My Mac/  [local]
+    └── Studio/  [desk]
+```
+
+Use `lists` for one JSON object per list, including empty lists. Add `-f tsv` for ID, name, account and parent ID. Use `--account` and `--list` with exact names or IDs. Duplicate names need an ID or an unambiguous account. A list includes its descendants.
+
+Omit `-d` to include reminders. Use `-L 2` to stop at depth two, or `-f jsonl` for a record per node with type, depth and parent. A filtered tree can show a placeholder for an unmatched parent. Only matches are exported.
+
+## Find a reminder
+
+```sh
+indexit apple reminders list --demo --status open --due today | fx
+indexit apple reminders list --demo --flagged --priority high
+indexit apple reminders list --demo --account iCloud --list Studio --query proof
+indexit apple reminders show --demo --id r3
+```
+
+`list` writes metadata as JSONL. For TSV, the columns are ID, title, account/list, status, due, priority and flag. To read one reminder, pass its ID to `show`. The default is text, including notes. Use `-f jsonl` for a single full record.
+
+```sh
+id=$(indexit -q apple reminders list --demo -f tsv | fzf --delimiter='\t' --with-nth=2.. | cut -f1)
+if [ -n "$id" ]; then indexit apple reminders show --demo --id "$id"; fi
+```
+
+The tree, list, export and browser share these filters. They combine with AND.
+
+- `--status all` includes both `open` and `done`. The completion flag stands on its own even if the completion date is absent.
+- `--due` takes `today`, `tomorrow`, `YYYY-MM-DD`, `scheduled`, `none` or `overdue`. Dates use the local day at launch. Overdue includes only open reminders past their due time or before today for day-only dates. An alert alone never sets the due date.
+- `--priority` accepts `high` (1–4), `medium` (5), `low` (6–9) or `none` (0). `--flagged` keeps flagged reminders.
+- `--query` searches titles without case sensitivity. `--id` matches exactly. `--limit` caps matches in alphabetical tree order.
+
+## Export a snapshot
+
+```sh
+indexit apple reminders export --demo | fx
+indexit apple reminders export --demo --id r2 -f markdown
+indexit apple reminders export --demo --status open -o ./snapshot
+```
+
+The default is JSONL on stdout. Use `-f text` or `-f markdown` for consecutive documents. With `-o DIR`, each match creates a new file, by default Markdown with YAML front matter. Use `--frontmatter=false` for the checklist and notes alone. The filename includes a suffix derived from the ID. Use a fresh directory for each snapshot. A collision stops export and leaves existing files in place. Treat the notes as untrusted text when rendering Markdown.
+
+A record includes IDs, title, account, list, completion, flag and numeric priority. Optional fields include `body` for notes, creation, modification and completion timestamps, and `remind_me_at` for the alert. An absent `due` means no deadline. The scripting interface can return both `due_at` and `allday_due_date`. Both are preserved when present. If the timestamp is local midnight on that day, `due` shows the date only. An explicit midnight deadline can look the same. Other timestamps appear in `due` with the local offset.
+
+## Browse in a terminal
+
+```sh
+indexit tui apple reminders --demo -o ./selection
+```
+
+Use the arrows to move, fold or expand. Enter toggles a list or opens a scrollable reminder. Esc returns. Press `/` to search titles, Enter to accept and Esc to clear. Use Tab or keys 1–5 for all, open, today, overdue or flagged within the initial selection.
+
+Space marks a reminder for export without changing completion. Press `e` to exit and export all marks, including hidden ones, or the current reminder if none are marked. Press `q` outside search to quit without exporting. The interface uses stderr, leaving stdout for the result.
+
+## Coverage
+
+Wait for sync before reading. The commands use the local scripting dictionary. A full library read can take a minute or more. Use `--timeout 10m` to extend the three-minute read limit, or `--timeout 0` to disable it. Filters generally run on the snapshot. The browser reads once and applies its views locally. Relaunch to refresh. If an inconsistent collection is detected, retry after sync.
+
+The tree follows reported containers, including nested lists and subtasks only where the app supplies those links. Smart List rules, sections, manual ordering, tags, assignments, recurrence rules and attachments are outside the export. Keep the originals.
