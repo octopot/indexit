@@ -27,7 +27,7 @@ indexit apple notes export --demo --id n2 -f markdown
 indexit tui apple notes --demo
 ```
 
-To browse your own notes on macOS, remove `--demo` and allow your terminal to control Notes. See [Apple Notes](docs/content/guide/apple-notes.mdx) for filters and file exports.
+To browse your own notes on macOS, remove `--demo` and allow your terminal to control Notes. See [Apple Notes](docs/content/guide/apple/notes.mdx) for filters and file exports.
 
 For Telegram, set up your API credentials and replace the example channel with your own.
 
@@ -40,12 +40,12 @@ indexit -q telegram fetch messages --dialog @example_channel --limit 200 | fx
 In fx, expand a message, press `/` to search its contents, or `@` to find a field. No intermediate file is needed.
 
 - [Quick start](docs/content/quick-start.mdx) — install, sign in, and explore your first messages.
-- [Explore & find](docs/content/guide/explore.mdx) — interactive fx and fzf workflows, with browser demos.
-- [Channels & groups](docs/content/guide/peers.mdx) — descriptions, linked discussion groups, and invite previews.
+- [Explore & find](docs/content/guide/telegram/explore.mdx) — interactive fx and fzf workflows, with browser demos.
+- [Channels & groups](docs/content/guide/telegram/peers.mdx) — descriptions, linked discussion groups, and invite previews.
 - [Coding agents](docs/content/guide/agents.mdx) — install the bundled skill and check it after upgrades.
-- [Messages](docs/content/guide/messages.mdx) — history, date windows, and exact links.
-- [Topics & media](docs/content/guide/media.mdx) — bring a trip archive home.
-- [Local image service](docs/content/guide/local-images.mdx) — photographs that keep showing in your notes.
+- [Messages](docs/content/guide/telegram/messages.mdx) — history, date windows, and exact links.
+- [Topics & media](docs/content/guide/telegram/media.mdx) — bring a trip archive home.
+- [Local image service](docs/content/guide/telegram/local-images.mdx) — photographs that keep showing in your notes.
 - [v0.5.0 release notes](docs/content/changelog/v0.5.0.md) — browse and export Apple Notes.
 
 ## Development

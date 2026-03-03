@@ -172,7 +172,7 @@ Lead paragraph: what the release does, in terms of commands and results.
 
 - Short, concrete bullets.
 
-[Explore messages →](/guide/messages/)
+[Explore messages →](/guide/telegram/messages/)
 
 **Upgrade:** on macOS, run `brew update` followed by `brew upgrade --formula octolab/tap/indexit`. For a manual installation, use a [vX.Y.Z release archive](https://github.com/octopot/indexit/releases/tag/vX.Y.Z). Run `indexit version` to check the installed version.
 ```
@@ -199,9 +199,10 @@ Then, in the same release commit:
   becomes `· STABLE`.
 - `docs/content/index.mdx`: description, release pill, release band, scope note.
 - The current version in `README.md`, `docs/README.md`, both quick starts
-  (archive names included) and `docs/content/guide/*.mdx`, catalog tags such
-  as `indexit--vX.Y.Z` included. In the content table of `docs/README.md`, the
-  new note becomes the latest and the previous one gets its own row.
+  (archive names included) and all guides under `docs/content/guide/`,
+  including catalog tags such as `indexit--vX.Y.Z`. In the content table of
+  `docs/README.md`, the new note becomes the latest and the previous one
+  gets its own row.
 - `skills/indexit/SKILL.md`: `metadata.version` is the tag without `v`;
   `tool-version-range`, the `compatibility` line and the ranges in the skill's
   text become `>=0.Y.Z <0.(Y+1).0` before 1.0, `>=X.Y.Z <(X+1).0.0` after,

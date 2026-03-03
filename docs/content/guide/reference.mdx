@@ -16,7 +16,7 @@ Use `indexit <command> --help` for help at any level. All examples describe the 
 | `indexit apple notes export` | Read selected notes to stdout or a directory of new files |
 | `indexit tui apple notes` | Browse, mark and export notes in the terminal |
 
-See [Apple Notes](/guide/apple-notes/) for Automation access on macOS. Add `--demo` to try any of these commands offline on macOS or Linux.
+See [Apple Notes](/guide/apple/notes/) for Automation access on macOS. Add `--demo` to try any of these commands offline on macOS or Linux.
 
 | Command prefix: `indexit telegram` | Purpose |
 | --- | --- |
@@ -54,7 +54,7 @@ The `skill` commands work offline and do not read `.env`. `info` and `status` ac
 
 For `fetch message`, `--page-size` has no effect. Requests contain at most 100 IDs. `fetch peer` ignores both `--limit` and `--page-size`.
 
-For `messages` and `media`, use `--from` / `--to` for RFC3339 dates, and `--min-id` / `--max-id` for exclusive ID bounds. Media adds `--media photo,video` and `--overwrite`. See [export conversations](/guide/messages/) and [save media](/guide/media/) for behavior and examples.
+For `messages` and `media`, use `--from` / `--to` for RFC3339 dates, and `--min-id` / `--max-id` for exclusive ID bounds. Media adds `--media photo,video` and `--overwrite`. See [export conversations](/guide/telegram/messages/) and [save media](/guide/telegram/media/) for behavior and examples.
 
 ## Runtime flags
 
@@ -89,7 +89,7 @@ indexit --env-file="" telegram auth status
 
 The file supports `KEY=value`, single or double quotes, and an optional `export` prefix. It does not expand shell variables or execute commands.
 
-Required credentials are `TELEGRAM_API_ID` and `TELEGRAM_API_HASH`. Proxy settings are listed in [connect through a proxy](/guide/proxy/). No GitHub credentials are needed for the implemented Telegram commands.
+Required credentials are `TELEGRAM_API_ID` and `TELEGRAM_API_HASH`. Proxy settings are listed in [connect through a proxy](/guide/telegram/proxy/). No GitHub credentials are needed for the implemented Telegram commands.
 
 ## Accepted addresses
 
@@ -107,7 +107,7 @@ Required credentials are `TELEGRAM_API_ID` and `TELEGRAM_API_HASH`. Proxy settin
 | `https://t.me/s/example_channel` | Public channel preview, same as the username |
 | `https://t.me/+<hash>`, `https://t.me/joinchat/<hash>` | Invite link; only `fetch peer` accepts it |
 
-Four-letter usernames are accepted. Bare positive numbers are ambiguous and rejected. Numeric user/channel IDs and `t.me/c/` links require the peer cache. Run `fetch dialogs` first. A cache entry does not grant access your account lacks, and a cache written for another account is never used: see [where the files live](/guide/authentication/#where-the-files-live).
+Four-letter usernames are accepted. Bare positive numbers are ambiguous and rejected. Numeric user/channel IDs and `t.me/c/` links require the peer cache. Run `fetch dialogs` first. A cache entry does not grant access your account lacks, and a cache written for another account is never used: see [where the files live](/guide/telegram/authentication/#where-the-files-live).
 
 ## Account status
 
@@ -127,11 +127,11 @@ A peer record with `error` can retain account status from an entity already retu
 
 `fetch dialogs` reads this information from its existing responses, without a request per peer. Use explicit comparisons such as `is_member == true` and `is_admin == false`, and report unknown status separately. Titles and member counts do not establish ownership. These fields describe only the signed-in account, so they cannot identify another person's chats where that account is an ordinary member.
 
-[Filter your dialogs by account status →](/guide/explore/#find-chats-where-you-are-an-ordinary-member)
+[Filter your dialogs by account status →](/guide/telegram/explore/#find-chats-where-you-are-an-ordinary-member)
 
 ## Peer cards
 
-For practical workflows, see [describe channels and groups](/guide/peers/).
+For practical workflows, see [describe channels and groups](/guide/telegram/peers/).
 
 `fetch peer` turns each ref into one `peer` record, in the order of the refs:
 

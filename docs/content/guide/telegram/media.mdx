@@ -7,7 +7,7 @@ description: Find a forum topic, browse its messages, and download its photos wi
 
 Suppose each trip lives in a Telegram forum topic. Find the trip, browse its history, and download the photos without saving them one by one.
 
-[Sign in](/quick-start/) and [install fx](/guide/explore/) first. Replace `@example_forum` with your public forum’s username, and use its actual topic and message numbers in the links below. For private groups, discover the address with `fetch dialogs` and use a full topic link from Telegram.
+[Sign in](/quick-start/) and [install fx](/guide/telegram/explore/) first. Replace `@example_forum` with your public forum’s username, and use its actual topic and message numbers in the links below. For private groups, discover the address with `fetch dialogs` and use a full topic link from Telegram.
 
 ## Find the trip
 
@@ -40,7 +40,7 @@ indexit -q telegram fetch media \
 
 Up to 20 matching file records are processed. Photos go into `trip/`; the manifest opens in fx so you can inspect paths and results. Remove `--limit 20` to walk all matching photos in the topic.
 
-Within one run, each message ID is processed at most once, even with `--overwrite`. Overlapping pages cannot repeat downloads or manifest records, or consume the limit twice. History pagination uses the same [duplicate and progress checks as messages](/guide/messages/#open-a-conversation).
+Within one run, each message ID is processed at most once, even with `--overwrite`. Overlapping pages cannot repeat downloads or manifest records, or consume the limit twice. History pagination uses the same [duplicate and progress checks as messages](/guide/telegram/messages/#open-a-conversation).
 
 Photos use the largest available Telegram size, which may differ from an original compressed by Telegram. Names use the message ID, such as `1042.jpg`. A document uses its message ID plus the original extension when available.
 
@@ -61,6 +61,6 @@ Downloads use a neighboring `.part` file and rename it after completion. A retry
 | Photos and videos | `--media photo,video` |
 | Documents, audio, voice messages, or stickers | `--media document,audio,voice,sticker` |
 | Every downloadable type | Omit `--media` |
-| A date or ID window | `--from`, `--to`, `--min-id`, `--max-id` as for [messages](/guide/messages/) |
+| A date or ID window | `--from`, `--to`, `--min-id`, `--max-id` as for [messages](/guide/telegram/messages/) |
 
 Skipped files and failed downloads also count toward `--limit`. Polls, locations, contacts, and web previews have no downloadable file in this command.

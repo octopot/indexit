@@ -2,7 +2,7 @@
 # `indexit service run` wrote this file because there was none; it never
 # changes it again. Every key is optional: a commented key keeps its default,
 # an unknown key is an error. Reference:
-# https://indexit.octolab.org/guide/local-images/
+# https://indexit.octolab.org/guide/telegram/local-images/
 
 [service]
 # Scheme, host and optional port of the photograph URLs written into exports.

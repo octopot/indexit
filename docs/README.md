@@ -42,7 +42,9 @@ Static output is written to `docs/dist/`. `SITE_URL` is required; add `BASE_PATH
 | `content/quick-start.mdx` | Agent setup entry point and manual quick start |
 | `public/quick-start.md` | Plain Markdown instructions for agents; keep commands in sync with the quick start |
 | `components/agent-setup.jsx` | Copyable prompt linking to the agent instructions at the configured site URL |
-| `content/guide/` | Practical workflows, setup, and troubleshooting |
+| `content/guide/` | Source navigation, coding agents, and the CLI reference |
+| `content/guide/telegram/` | Telegram account setup, workflows, and troubleshooting |
+| `content/guide/apple/` | Apple Notes and Reminders |
 | `content/changelog/index.mdx` | Release overview |
 | `content/changelog/v0.5.0.md` | Latest release notes |
 | `content/changelog/v0.4.3.md` | Telegram API layer 237 release notes |
@@ -67,7 +69,7 @@ Static output is written to `docs/dist/`. `SITE_URL` is required; add `BASE_PATH
 
 The public origin in metadata comes from `SITE_URL` (see `site.mjs`); the Pages workflow sets it from the Pages configuration. Internal links use Next.js/Nextra and keep the configured base path.
 
-Quick start lives at `/quick-start/`. The sidebar groups the quick start with the guide pages through `_meta.js`.
+Quick start lives at `/quick-start/`. Each data source has a folder under `content/guide/` and its own `_meta.js` for page labels and order. Register the folder in `content/guide/_meta.js` under Data sources. Keep shared pages under Using indexit. For example, `content/guide/apple/notes.mdx` appears as Apple → Notes at `/guide/apple/notes/`. When moving a page, update links throughout the site, including older changelog entries.
 
 Changelog is a section of the same sidebar, with All releases first. `navigation.mjs` groups release pages into expandable `v0.1.x`, `v0.2.x`, and later branches, newest first. Add each release note and its label to `content/changelog/_meta.js` as before; the version group is created automatically. A prerelease note, such as `v0.3.0-rc1`, is not grouped: add it with `display: 'hidden'`, so its page exists for the GitHub release but the sidebar shows stable releases only. Keep the notes at `content/changelog/{tag}.md` so published links and the release workflow stay valid. Top-level navbar links use separate `type: 'page'` aliases; content folders use `display: 'children'` to keep the full sidebar available across guides and releases.
 

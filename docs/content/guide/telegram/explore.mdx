@@ -3,7 +3,7 @@ title: Explore & find
 description: Two interactive workflows for Telegram — browse message fields with fx and find conversations with fzf.
 ---
 
-import { FxDemo, FzfDemo } from '../../components/workflow-demo'
+import { FxDemo, FzfDemo } from '../../../components/workflow-demo'
 
 # Fetch it. Find it. Use it.
 
@@ -85,10 +85,10 @@ indexit -q telegram fetch messages \
   | fzf --delimiter '\t' --with-nth 2..
 ```
 
-Each message stays on one row, including messages with line breaks. Selecting a row returns its message ID, date, and text. Use that ID with [fetch message](/guide/messages/#fetch-only-the-messages-you-picked) to inspect the complete record.
+Each message stays on one row, including messages with line breaks. Selecting a row returns its message ID, date, and text. Use that ID with [fetch message](/guide/telegram/messages/#fetch-only-the-messages-you-picked) to inspect the complete record.
 
 ## Keep the first look small
 
-Both workflows search the data fetched in this invocation. They do not search all of Telegram. `--limit 200` means the latest 200 emitted messages; increase it or [choose a date window](/guide/messages/) when needed. fx opens the fetched input for exploration; fzf can update its candidate list while records arrive.
+Both workflows search the data fetched in this invocation. They do not search all of Telegram. `--limit 200` means the latest 200 emitted messages; increase it or [choose a date window](/guide/telegram/messages/) when needed. fx opens the fetched input for exploration; fzf can update its candidate list while records arrive.
 
 The `-q` flag suppresses progress chatter, not errors. All three tools run locally and receive data through stdout — no intermediate export file is needed.

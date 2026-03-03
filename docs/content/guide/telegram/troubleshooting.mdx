@@ -13,7 +13,7 @@ Use a device where you are already signed in:
 indexit telegram auth login --qr
 ```
 
-You can also type `qr` at the phone-code prompt. Repeatedly requesting a code is not useful when Telegram has no alternate delivery channel. [More about login](/guide/authentication/).
+You can also type `qr` at the phone-code prompt. Repeatedly requesting a code is not useful when Telegram has no alternate delivery channel. [More about login](/guide/telegram/authentication/).
 
 ## “Peer … not in cache”
 
@@ -45,7 +45,7 @@ indexit -v telegram fetch messages \
   --dialog @example_channel --limit 10 --timeout 60s
 ```
 
-If Telegram is unreachable, [configure a proxy](/guide/proxy/). Use `-vvv` only when you need transport details, and review diagnostic logs before sharing them.
+If Telegram is unreachable, [configure a proxy](/guide/telegram/proxy/). Use `-vvv` only when you need transport details, and review diagnostic logs before sharing them.
 
 ## Some files are missing
 
@@ -65,7 +65,7 @@ Install the native [fx binary](https://fx.wtf/install), for example with `brew i
 
 ## My search cannot find an older message
 
-fx and fzf search the records received in this run. Increase `--limit` or use a [date window](/guide/messages/#look-through-a-particular-month) to reach older messages.
+fx and fzf search the records received in this run. Increase `--limit` or use a [date window](/guide/telegram/messages/#look-through-a-particular-month) to reach older messages.
 
 ## A message is missing without a warning
 

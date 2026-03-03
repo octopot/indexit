@@ -7,7 +7,7 @@ description: Use jq directly with indexit to find matching messages and extract 
 
 Every fetch command emits **JSONL**: one JSON object per line. [jq](https://jqlang.org/manual/#invoking-jq) accepts this stream directly, so you can filter it as it arrives. No conversion or intermediate file is needed.
 
-For interactive browsing and fuzzy selection, start with [fx and fzf](/guide/explore/). jq is useful when you already know the condition or fields you want.
+For interactive browsing and fuzzy selection, start with [fx and fzf](/guide/telegram/explore/). jq is useful when you already know the condition or fields you want.
 
 ## Find matching messages
 
@@ -19,7 +19,7 @@ indexit -q telegram fetch messages \
   | jq --unbuffered -c 'select(.text | test("travel"; "i"))'
 ```
 
-This prints records containing “travel”, ignoring case. `test()` accepts a regular expression; use `contains("travel")` for a literal, case-sensitive substring. jq has no built-in interactive fuzzy finder — use [fzf](/guide/explore/#2-find-a-conversation-with-fzf) for that.
+This prints records containing “travel”, ignoring case. `test()` accepts a regular expression; use `contains("travel")` for a literal, case-sensitive substring. jq has no built-in interactive fuzzy finder — use [fzf](/guide/telegram/explore/#2-find-a-conversation-with-fzf) for that.
 
 ## Read the text
 
@@ -47,11 +47,11 @@ indexit -q telegram fetch messages \
 | `message` | `dialog_uid`, `id` | Date, text, optional sender, topic, media description, replies and forwards |
 | `media` | `dialog_uid`, `message_id`, `path` | File type, date, size, optional album, skip status, or download error |
 
-Optional fields can be absent, including most false flags and zero counters. The account status fields `is_member`, `is_admin`, and `is_creator` preserve known `false` values; an absent field means unknown or not applicable. Use explicit boolean comparisons when [filtering memberships](/guide/explore/#find-chats-where-you-are-an-ordinary-member), and see [account status](/guide/reference/#account-status) for the full contract.
+Optional fields can be absent, including most false flags and zero counters. The account status fields `is_member`, `is_admin`, and `is_creator` preserve known `false` values; an absent field means unknown or not applicable. Use explicit boolean comparisons when [filtering memberships](/guide/telegram/explore/#find-chats-where-you-are-an-ordinary-member), and see [account status](/guide/reference/#account-status) for the full contract.
 
 Dates are RFC3339 in UTC. Text is plain text; formatting entities are not exported. Reactions are a total, not a breakdown by emoji.
 
-`fetch messages` describes attachments. [Use `fetch media`](/guide/media/) for bytes, paths, and album IDs. A photo descriptor can contain only `type` and, for a channel or supergroup post, `preview_url`; the download result carries its size. The messages of an album share `grouped_id`; `fetch message` with a link to one of them gives them all.
+`fetch messages` describes attachments. [Use `fetch media`](/guide/telegram/media/) for bytes, paths, and album IDs. A photo descriptor can contain only `type` and, for a channel or supergroup post, `preview_url`; the download result carries its size. The messages of an album share `grouped_id`; `fetch message` with a link to one of them gives them all.
 
 IDs can require 64-bit integer precision, particularly `grouped_id`. Use a JSON reader that preserves exact integers when IDs matter. Keep importers tolerant of optional and additional fields; v0.5.0 has no schema version.
 

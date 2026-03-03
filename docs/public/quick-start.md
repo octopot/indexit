@@ -104,11 +104,11 @@ Report the installed version, the source tested and the command to repeat the ch
 Resolve these paths against the documentation site that served this file (including any hosting prefix):
 
 - `quick-start/`: the same onboarding journey with manual steps.
-- `guide/apple-notes/` for browsing folders and exporting notes.
-- `guide/authentication/`: phone-code login, account files, and logout.
-- `guide/proxy/`: connection setup if Telegram is unreachable.
-- `guide/explore/`: fx and fzf workflows.
-- `guide/peers/`: channel descriptions, linked discussion groups, and invite previews.
+- `guide/apple/notes/` for browsing folders and exporting notes.
+- `guide/telegram/authentication/`: phone-code login, account files, and logout.
+- `guide/telegram/proxy/`: connection setup if Telegram is unreachable.
+- `guide/telegram/explore/`: fx and fzf workflows.
+- `guide/telegram/peers/`: channel descriptions, linked discussion groups, and invite previews.
 - `guide/reference/`: flags, address formats, configuration, and exit codes.
 - `guide/agents/`: the agent skill for Claude Code and Codex.
 
