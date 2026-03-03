@@ -55,6 +55,7 @@ Browse your data and pass selected records to another tool. Each milestone cover
 > state: OPEN
 
 - [ ] [[IDX-21]] — ci: align workflow and tool checks with Typical Go
+- [ ] [[IDX-23]] — docs: show what your data can do together
 
 ## Idle
 
