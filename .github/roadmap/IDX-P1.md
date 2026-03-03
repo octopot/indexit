@@ -46,7 +46,6 @@ Browse your data and pass selected records to another tool. Each milestone cover
 
 - [ ] [[IDX-10]] — fetch: keep the author's formatting of message text
 - [ ] [[IDX-14]] — vault: index notes by filters and serve the index
-- [ ] [[IDX-18]] — apple: browse and export Voice Memos
 - [ ] [[IDX-19]] — apple: browse and export Apple Health
 
 ## In progress
@@ -56,6 +55,7 @@ Browse your data and pass selected records to another tool. Each milestone cover
 > state: OPEN
 
 - [ ] [[IDX-21]] — ci: align workflow and tool checks with Typical Go
+- [ ] [[IDX-18]] — apple: browse and export Voice Memos
 
 ## Idle
 

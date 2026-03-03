@@ -1,0 +1,92 @@
+---
+title: Apple Voice Memos
+description: Find recordings in folders, inspect metadata and copy audio for transcription or Markdown.
+---
+
+# Apple Voice Memos
+
+Check `indexit apple memos --help` for support in your build. Try the fictional catalog with `--demo` on macOS or Linux. It has metadata only.
+
+## Find a recording
+
+```sh
+indexit apple memos tree --demo -d --ids
+```
+
+```text
+Voice Memos
+├── Studio/  [studio]
+├── Field/  [field]
+├── Archive/  [archive]
+└── Unfiled/  [:unfiled]
+```
+
+Omit `-d` to include recordings. Use `-L 2` for two levels or `-f jsonl` for typed nodes with depth and parent. Use `folders` (alias `lists`) for folder records, including empty folders. Add `-f tsv` for ID, name and parent.
+
+```sh
+indexit apple memos list --demo --folder Studio | fx
+indexit apple memos show --demo --id m1
+indexit apple memos export --demo --id m1 -f markdown
+```
+
+`list` writes one JSON object per recording. TSV columns are ID, title, folder, local recording day, duration, extension and availability. Pick a row by its first field to distinguish identical titles.
+
+```sh
+id=$(indexit -q apple memos list --demo -f tsv | fzf --delimiter='\t' --with-nth=2.. | cut -f1)
+if [ -n "$id" ]; then indexit apple memos show --demo --id "$id"; fi
+```
+
+## Choose a source
+
+- On macOS omit `--demo` to read the local Voice Memos catalog. Let sync finish first. The command requires permission to read the app's files. It uses a private database layout that can change with macOS. For a consistent local copy of the Recordings directory use `--library DIR`. Keep any matching SQLite journals with the database.
+- If access is denied or the schema is unsupported, [drag the recordings to a separate Finder folder](https://support.apple.com/guide/voice-memos/vm05f9fa82d4/mac). Use `--source DIR` to read its M4A and QTA files, including subfolders. Use a separate folder for each group you want to preserve. Keep the original app cache out of this directory.
+- The catalog groups records by user folder or **Unfiled** and skips entries marked for eviction. It does not reproduce Recently Deleted, Favorites, Apple Watch or other Smart Folder views. A manual export uses relative paths for IDs. Moving or renaming a file within the tree changes its ID. A file modification time is not a recording time.
+
+```sh
+indexit apple memos tree --source ./recordings
+indexit apple memos export --source ./recordings --with-audio -o ./snapshot
+indexit apple memos list --availability missing
+indexit apple memos list --from 2026-12-01 --to 2026-12-23 --limit 10
+```
+
+If macOS reports `operation not permitted`, check the app that runs indexit under [System Settings → Privacy & Security](https://support.apple.com/guide/mac-help/change-privacy-security-settings-on-mac-mchl211c911f/mac). For a terminal hosted in an editor, check the editor. Full Disk Access grants broad access to other apps’ data. To share just a few recordings, use the Finder method above. Restart the host app after changing its permissions.
+
+Combine filters on `list`, `tree`, `export` and the browser. Use `--folder` with an exact name or ID to include its descendants. Use IDs for ambiguous names. Use `--id` for one recording or `--query` for a case-insensitive title match. Both recording days are inclusive in the local time zone. Date filters require a catalog. Matches are limited newest first, with unknown dates last, then sorted by title and ID for ties. Trees group the selection by folder.
+
+A recording includes its ID, title, folder name and ID, and availability. Optional fields include `recorded_at`, `duration_seconds`, `extension`, `bytes` and `file_modified_at`. Filter by `--ext m4a` or `--ext qta`. A readable file with a movie duration and media data is `local`. The header check does not decode every track. Missing, unreadable, unsupported or incomplete files appear as `missing`. This status alone cannot tell you whether iCloud has a copy.
+
+## Copy a selection
+
+```sh
+indexit apple memos export --availability local --ext m4a -f audio -o ./queue
+indexit apple memos export --availability local --with-audio -o ./notes
+indexit apple memos export --id "$id" -f audio > one.m4a
+```
+
+For the last command use the ID of an actual M4A from your library and a fresh filename. Shell redirection can truncate an existing file. Binary stdout requires one explicit ID and a pipe or file. Otherwise stdout defaults to JSONL. Use `-f text` or `-f markdown` for readable documents.
+
+With `-o DIR`, export creates individual files outside the source. Markdown is the default. Add `--with-audio` for the recording, a relative link and the audio SHA-256 in YAML front matter. Use `--frontmatter=false` to omit the YAML. Filenames share a title and an ID-derived suffix. Keep the files together.
+
+Use a fresh local directory supporting hard links. A missing recording stops audio export before publication. Existing files are never replaced. Each complete file appears separately. If publication is interrupted, some completed files may remain. The copy preserves the source bytes and extension. Keep originals.
+
+### Edited recordings
+
+The catalog duration describes the recording in Voice Memos. The cached audio can have a different duration or include material you trimmed away. A matching SHA-256 confirms that the copy matches the cached file. It cannot tell you whether an edit or a mix was applied. Before sharing or transcribing edited or layered recordings, export from Voice Memos to Finder, check the result and point `--source` at that folder.
+
+## Browse and transcribe
+
+```sh
+indexit tui apple memos --demo
+indexit tui apple memos --availability local --ext m4a -f audio -o ./batch
+```
+
+Use arrows to move, fold and expand. Enter opens a scrollable detail view. Esc goes back. Use Tab or 1–4 for folders, latest, local and missing. Type `/` to search titles, Enter to accept and Esc to reset. Space marks a recording. Press `e` to export all marks across views or the current recording when none are marked. Press `q` outside search to quit without exporting. The UI uses stderr.
+
+Open the exported M4A files with Batch Transcription in MacWhisper, or use its [command-line tool](https://docs.macwhisper.com/article/57-macwhisper-command-line-tool) with a configured model.
+
+```sh
+mw models list
+mw transcribe ./batch --output-dir ./transcripts
+```
+
+Check the selected model and privacy settings before transcription. The default text output keeps the audio basename. For example, `batch/Interview-0123456789abcdef.m4a` produces `transcripts/Interview-0123456789abcdef.txt`. indexit does not run a transcriber or upload the audio.

@@ -26,6 +26,122 @@ Read local Apple data
 indexit apple [command]
 ```
 
+## indexit apple memos
+
+Browse and export Apple Voice Memos
+
+```text
+indexit apple memos [command]
+```
+
+## indexit apple memos export
+
+Write metadata, original audio or linked Markdown and audio
+
+```text
+indexit apple memos export [flags]
+```
+
+Flags:
+
+- `--availability string`: local or missing (no readable audio)
+- `--demo`: use fictional metadata without audio
+- `--ext string`: audio extension: m4a or qta
+- `--folder string`: exact folder name or ID, including descendants
+- `-f, --format string`: output format [jsonl markdown text audio] (default "jsonl")
+- `--from string`: first recording day YYYY-MM-DD, local, inclusive
+- `--frontmatter`: include YAML metadata in Markdown (default true)
+- `--id string`: exact recording ID
+- `--library string`: read a Recordings directory with CloudRecordings.db (default: macOS library)
+- `--limit int`: newest matches first (0 for all)
+- `-o, --output string`: write new files to a directory (default format: markdown)
+- `--query string`: case-insensitive title substring
+- `--source string`: read a manual export directory (.m4a and .qta), including subfolders
+- `--to string`: last recording day YYYY-MM-DD, local, inclusive
+- `--with-audio`: copy the audio alongside Markdown (requires -o)
+
+## indexit apple memos folders
+
+List folders, including empty ones
+
+```text
+indexit apple memos folders [flags]
+```
+
+Flags:
+
+- `--demo`: use fictional metadata without audio
+- `--folder string`: exact folder name or ID, including descendants
+- `-f, --format string`: output format [jsonl tsv] (default "jsonl")
+- `--library string`: read a Recordings directory with CloudRecordings.db (default: macOS library)
+- `--source string`: read a manual export directory (.m4a and .qta), including subfolders
+
+## indexit apple memos list
+
+List recording metadata for fx or fzf
+
+```text
+indexit apple memos list [flags]
+```
+
+Flags:
+
+- `--availability string`: local or missing (no readable audio)
+- `--demo`: use fictional metadata without audio
+- `--ext string`: audio extension: m4a or qta
+- `--folder string`: exact folder name or ID, including descendants
+- `-f, --format string`: output format [jsonl tsv] (default "jsonl")
+- `--from string`: first recording day YYYY-MM-DD, local, inclusive
+- `--id string`: exact recording ID
+- `--library string`: read a Recordings directory with CloudRecordings.db (default: macOS library)
+- `--limit int`: newest matches first (0 for all)
+- `--query string`: case-insensitive title substring
+- `--source string`: read a manual export directory (.m4a and .qta), including subfolders
+- `--to string`: last recording day YYYY-MM-DD, local, inclusive
+
+## indexit apple memos show
+
+Inspect one recording by --id
+
+```text
+indexit apple memos show [flags]
+```
+
+Flags:
+
+- `--demo`: use fictional metadata without audio
+- `-f, --format string`: output format [text jsonl markdown] (default "text")
+- `--frontmatter`: include YAML metadata in Markdown (default true)
+- `--id string`: exact recording ID
+- `--library string`: read a Recordings directory with CloudRecordings.db (default: macOS library)
+- `--source string`: read a manual export directory (.m4a and .qta), including subfolders
+
+## indexit apple memos tree
+
+Show folders and recordings
+
+```text
+indexit apple memos tree [flags]
+```
+
+Flags:
+
+- `--availability string`: local or missing (no readable audio)
+- `--demo`: use fictional metadata without audio
+- `-d, --dirs-only`: show folders only
+- `--ext string`: audio extension: m4a or qta
+- `--folder string`: exact folder name or ID, including descendants
+- `-f, --format string`: output format [text jsonl] (default "text")
+- `--from string`: first recording day YYYY-MM-DD, local, inclusive
+- `--id string`: exact recording ID
+- `--ids`: include IDs in text
+- `-L, --level int`: maximum depth (0 for all)
+- `--library string`: read a Recordings directory with CloudRecordings.db (default: macOS library)
+- `--limit int`: newest matches first (0 for all)
+- `--query string`: case-insensitive title substring
+- `--source string`: read a manual export directory (.m4a and .qta), including subfolders
+- `--to string`: last recording day YYYY-MM-DD, local, inclusive
+
 ## indexit apple notes
 
 Browse Apple Notes on macOS
@@ -564,6 +680,32 @@ Browse local Apple data
 ```text
 indexit tui apple [command]
 ```
+
+## indexit tui apple memos
+
+Explore Voice Memos and export a selection
+
+```text
+indexit tui apple memos [flags]
+```
+
+Flags:
+
+- `--availability string`: local or missing (no readable audio)
+- `--demo`: use fictional metadata without audio
+- `--ext string`: audio extension: m4a or qta
+- `--folder string`: exact folder name or ID, including descendants
+- `-f, --format string`: output format [jsonl markdown text audio] (default "jsonl")
+- `--from string`: first recording day YYYY-MM-DD, local, inclusive
+- `--frontmatter`: include YAML metadata in Markdown (default true)
+- `--id string`: exact recording ID
+- `--library string`: read a Recordings directory with CloudRecordings.db (default: macOS library)
+- `--limit int`: newest matches first (0 for all)
+- `-o, --output string`: write new files to a directory (default format: markdown)
+- `--query string`: case-insensitive title substring
+- `--source string`: read a manual export directory (.m4a and .qta), including subfolders
+- `--to string`: last recording day YYYY-MM-DD, local, inclusive
+- `--with-audio`: copy the audio alongside Markdown (requires -o)
 
 ## indexit tui apple notes
 

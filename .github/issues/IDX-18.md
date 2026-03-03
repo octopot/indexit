@@ -45,12 +45,12 @@ The snapshot contains the audio and a Markdown note linking to it. The transcrip
 
 ## Acceptance criteria
 
-- [ ] Read a supported Mac library as one consistent, read-only snapshot including recently committed changes still in the write-ahead log. Show empty folders and unfiled recordings. Exclude evicted entries and orphan audio. Explain permission and unsupported library errors.
-- [ ] Read nested Finder exports. Show IDs, titles, folders, audio format, local availability and known dates, durations and sizes. Distinguish file dates from recording dates.
-- [ ] Show a tree with a depth limit, folders-only mode and IDs. Offer JSONL for fx and ID-first TSV for fzf. Filter by folder, ID, title, recording days, availability, extension and limit. Keep metadata for missing audio.
-- [ ] Export metadata to stdout or new files, including Markdown with optional YAML front matter. Copy audio byte for byte, alone or with a linked note and checksum. Never overwrite files or expose a partial recording to the queue. Streaming audio to stdout requires one explicit ID.
-- [ ] In `indexit tui apple memos --demo`, browse folders, change views, inspect details, search, mark and export metadata offline. Only the export goes to stdout.
-- [ ] Document library access, Finder fallback, fx and fzf selection, and handoff to MacWhisper. Explain when cached audio can differ from the version shared by the app.
+- [x] Read a supported Mac library as one consistent, read-only snapshot including recently committed changes still in the write-ahead log. Show empty folders and unfiled recordings. Exclude evicted entries and orphan audio. Explain permission and unsupported library errors.
+- [x] Read nested Finder exports. Show IDs, titles, folders, audio format, local availability and known dates, durations and sizes. Distinguish file dates from recording dates.
+- [x] Show a tree with a depth limit, folders-only mode and IDs. Offer JSONL for fx and ID-first TSV for fzf. Filter by folder, ID, title, recording days, availability, extension and limit. Keep metadata for missing audio.
+- [x] Export metadata to stdout or new files, including Markdown with optional YAML front matter. Copy audio byte for byte, alone or with a linked note and checksum. Never overwrite files or expose a partial recording to the queue. Streaming audio to stdout requires one explicit ID.
+- [x] In `indexit tui apple memos --demo`, browse folders, change views, inspect details, search, mark and export metadata offline. Only the export goes to stdout.
+- [x] Document library access, Finder fallback, fx and fzf selection, and handoff to MacWhisper. Explain when cached audio can differ from the version shared by the app.
 
 ## Out of scope
 

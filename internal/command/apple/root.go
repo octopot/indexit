@@ -4,6 +4,7 @@ package apple
 import (
 	"github.com/spf13/cobra"
 
+	"go.octolab.org/toolset/indexit/internal/command/apple/memos"
 	"go.octolab.org/toolset/indexit/internal/command/apple/notes"
 	"go.octolab.org/toolset/indexit/internal/command/apple/reminders"
 )
@@ -14,6 +15,7 @@ func New() *cobra.Command {
 	cmd.AddCommand(
 		notes.New(),
 		reminders.New(),
+		memos.New(),
 	)
 	return cmd
 }
@@ -24,6 +26,7 @@ func TUI() *cobra.Command {
 	cmd.AddCommand(
 		notes.TUI(),
 		reminders.TUI(),
+		memos.TUI(),
 	)
 	return cmd
 }
