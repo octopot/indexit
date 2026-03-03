@@ -5,7 +5,7 @@ description: A compact reference for indexit commands, flags, Telegram addresses
 
 # The essentials, in one place
 
-Use `indexit <command> --help` for help at any level. All examples describe the current v0.5.0 feature set.
+Use `indexit <command> --help` for help at any level. All examples describe the current v0.5.1 feature set.
 
 ## Commands
 
@@ -16,7 +16,16 @@ Use `indexit <command> --help` for help at any level. All examples describe the 
 | `indexit apple notes export` | Read selected notes to stdout or a directory of new files |
 | `indexit tui apple notes` | Browse, mark and export notes in the terminal |
 
-See [Apple Notes](/guide/apple/notes/) for Automation access on macOS. Add `--demo` to try any of these commands offline on macOS or Linux.
+| Apple Reminders command | Purpose |
+| --- | --- |
+| `indexit apple reminders lists` | Show list IDs and account names, including empty lists |
+| `indexit apple reminders tree` | Browse lists and the parent links Reminders exposes |
+| `indexit apple reminders list` | Filter metadata by status, deadline, flag or priority |
+| `indexit apple reminders show --id ID` | Read a reminder with its notes |
+| `indexit apple reminders export` | Write full records to stdout or one new file per reminder |
+| `indexit tui apple reminders` | Search, inspect and mark reminders for export |
+
+See [Apple Notes](/guide/apple/notes/) and [Apple Reminders](/guide/apple/reminders/) for Automation access on macOS. Add `--demo` to try these commands offline on macOS or Linux.
 
 | Command prefix: `indexit telegram` | Purpose |
 | --- | --- |

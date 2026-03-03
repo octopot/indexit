@@ -1,6 +1,6 @@
 ---
 title: Quick start
-description: Try Apple Notes offline or connect Telegram and explore your first conversation.
+description: Try Apple Notes and Reminders offline or connect Telegram and explore your first conversation.
 ---
 
 import { AgentSetup } from '../components/agent-setup'
@@ -8,7 +8,7 @@ import { siteUrl } from '../site.mjs'
 
 # Your first useful result
 
-Start with [installation](#1-install-indexit) to try Apple Notes without an account. To explore Telegram, you’ll need a Telegram account and your own API credentials.
+Start with [installation](#1-install-indexit) to try Apple Notes or Reminders without an account. To explore Telegram, you’ll need a Telegram account and your own API credentials.
 
 ## Start with your agent
 
@@ -36,26 +36,26 @@ For Linux or a manual installation, use a ready-to-run archive below. Go is not 
 <details>
 <summary>Linux & manual installation</summary>
 
-Download the **v0.5.0** archive for your machine:
+Download the **v0.5.1** archive for your machine:
 
 | Platform | Download |
 | --- | --- |
-| macOS · Apple Silicon | [darwin-arm64](https://github.com/octopot/indexit/releases/download/v0.5.0/indexit_0.5.0_darwin-arm64.tar.gz) |
-| macOS · Intel | [darwin-amd64](https://github.com/octopot/indexit/releases/download/v0.5.0/indexit_0.5.0_darwin-amd64.tar.gz) |
-| Linux · x86-64 | [linux-amd64](https://github.com/octopot/indexit/releases/download/v0.5.0/indexit_0.5.0_linux-amd64.tar.gz) |
-| Linux · ARM64 | [linux-arm64](https://github.com/octopot/indexit/releases/download/v0.5.0/indexit_0.5.0_linux-arm64.tar.gz) |
+| macOS · Apple Silicon | [darwin-arm64](https://github.com/octopot/indexit/releases/download/v0.5.1/indexit_0.5.1_darwin-arm64.tar.gz) |
+| macOS · Intel | [darwin-amd64](https://github.com/octopot/indexit/releases/download/v0.5.1/indexit_0.5.1_darwin-amd64.tar.gz) |
+| Linux · x86-64 | [linux-amd64](https://github.com/octopot/indexit/releases/download/v0.5.1/indexit_0.5.1_linux-amd64.tar.gz) |
+| Linux · ARM64 | [linux-arm64](https://github.com/octopot/indexit/releases/download/v0.5.1/indexit_0.5.1_linux-arm64.tar.gz) |
 
 In the directory containing your download, extract the archive and install the binary. This example uses Linux x86-64; substitute your archive's filename:
 
 ```sh
-tar -xzf indexit_0.5.0_linux-amd64.tar.gz
+tar -xzf indexit_0.5.1_linux-amd64.tar.gz
 mkdir -p "$HOME/.local/bin"
 install -m 755 indexit "$HOME/.local/bin/indexit"
 export PATH="$HOME/.local/bin:$PATH"
 indexit version
 ```
 
-Add the `export PATH` line to your shell configuration to keep `indexit` available in new terminals. All archives and checksums are on the [v0.5.0 release page](https://github.com/octopot/indexit/releases/tag/v0.5.0).
+Add the `export PATH` line to your shell configuration to keep `indexit` available in new terminals. All archives and checksums are on the [v0.5.1 release page](https://github.com/octopot/indexit/releases/tag/v0.5.1).
 
 `install` is a standard macOS/Linux command that copies a file and sets its permissions. Here, `-m 755` makes the copied binary executable; it is not a package manager. The destination is your own `~/.local/bin`, so this step does not need `sudo`.
 
@@ -69,7 +69,7 @@ The installer detects your platform and checks the archive against the release's
 ```sh
 curl -fsSL https://install.octolab.org/indexit -o indexit-install.sh
 mkdir -p "$HOME/.local/bin"
-sh indexit-install.sh -b "$HOME/.local/bin" v0.5.0
+sh indexit-install.sh -b "$HOME/.local/bin" v0.5.1
 export PATH="$HOME/.local/bin:$PATH"
 indexit version
 ```
@@ -85,7 +85,18 @@ indexit apple notes list --demo --query Beacon -f tsv
 indexit apple notes export --demo --id n2 -f markdown
 ```
 
-On macOS, run `indexit tui apple notes` to browse your library. Allow your terminal to control Notes when prompted. The [Apple Notes guide](/guide/apple/notes/) covers selection and file exports. The remaining setup steps are for Telegram.
+On macOS, run `indexit tui apple notes` to browse your library. Allow your terminal to control Notes when prompted. The [Apple Notes guide](/guide/apple/notes/) covers selection and file exports.
+
+## Try Apple Reminders
+
+Find the two Studio lists in the demo, then use the iCloud list ID to export its open tasks as Markdown.
+
+```sh
+indexit apple reminders tree --demo -d --ids
+indexit apple reminders export --demo --list studio --status open -f markdown
+```
+
+You should see *Print the atlas* and *Check captions*. On macOS, run `indexit tui apple reminders` and allow your terminal to control Reminders. See [Apple Reminders](/guide/apple/reminders/) for date filters and file exports. The next two steps are for Telegram.
 
 ## 2. Add your Telegram credentials
 
@@ -149,6 +160,7 @@ Use `--agent codex` for Codex. Start a new agent session, then ask for `/indexit
 | --- | --- | --- |
 | Install | `brew install --formula octolab/tap/indexit` | “Set up indexit.” With the setup instruction above, it installs indexit for your system and checks `indexit version`. |
 | Apple Notes | `indexit apple notes export --demo --id n2 -f markdown` | “Export the demo note named Beacon from Studio as Markdown.” |
+| Apple Reminders | `indexit apple reminders export --demo --list studio --status open -f markdown` | “Export open tasks from the demo iCloud Studio list as Markdown.” |
 | Credentials | Write `TELEGRAM_API_ID` and `TELEGRAM_API_HASH` into `.env` | “Help me add my Telegram API credentials.” It tells you where to get them; you type them into `.env` yourself. |
 | Sign in | `indexit telegram auth login --qr` | “Connect my Telegram account.” It gives you the login command to run in your terminal, then confirms with `auth status`. |
 | Read messages | `indexit -q telegram fetch messages --dialog @example_channel --limit 200 \| fx` | “What has @example_channel posted lately?” It fetches a small batch and answers from the records. |

@@ -12,13 +12,13 @@ assignees:
 milestone: "[[IDX-M2]]"
 parent: null
 issueFields: {}
-state: OPEN
-stateReason: null
+state: CLOSED
+stateReason: COMPLETED
 duplicateOf: null
 createdAt: 2026-12-25T13:31:04Z
-updatedAt: 2026-12-25T13:38:39Z
-lastEditedAt: 2026-12-25T13:38:39Z
-closedAt: null
+updatedAt: 2026-12-25T17:15:55Z
+lastEditedAt: 2026-12-25T17:15:55Z
+closedAt: 2026-12-25T17:14:54Z
 ---
 
 # apple: browse and export Reminders
