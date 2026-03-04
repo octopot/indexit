@@ -16,7 +16,7 @@ export async function generateMetadata({ params }) {
   const images = [{ url: `${siteUrl}thumb.png`, width: 1200, height: 630, alt: 'Lightning in dark clouds. Your life is in the clouds. Bring it home with indexit.' }]
   return {
     ...page.metadata,
-    ...(!path && { title: { absolute: 'indexit: your data from every app, on your own computer' } }),
+    ...(!path && { title: { absolute: `indexit: ${title}` } }),
     alternates: {
       canonical: url,
       types: {

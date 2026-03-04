@@ -66,8 +66,8 @@ export function Hero() {
     onPointerMove={event => { const box = root.current.getBoundingClientRect(); sky.current?.look(event.clientX - box.left, event.clientY - box.top) }}>
     <Sky ref={sky} floorAt={.2} />
     <div className="hero-words">
-      <h1><span>Your life is in the clouds.</span> Bring it home.</h1>
-      <p className="lead">Messages, mail, notes, photos and health records from every app you use, together on your own computer. Search them, keep them, and let your agent answer with the whole picture.</p>
+      <h1><span>Export your app data</span> to your computer.</h1>
+      <p className="lead">Your life is in the clouds. Bring it home. Save Telegram chats, Apple Notes, Reminders and Voice Memos as files you can keep or share with an agent.</p>
       <div className="hero-actions">
         <div className="command"><code>{install}</code><CopyButton text={install} what="the install command" /></div>
         <a className="go" href="#start">Set it up with an agent</a>
@@ -101,7 +101,7 @@ export function Hero() {
             <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d={playing ? 'M4 3h3v10H4zM9 3h3v10H9z' : 'M4 2.500 13 8l-9 5.500z'} /></svg>
           </button>}
         </div>
-        <p className="fine">An illustration of an agent reading your files. Telegram, Apple Notes, Reminders and Voice Memos work today. <a href="#sources">See what comes next</a></p>
+        <p className="fine">An illustration of an agent reading your files. <a href="#sources">See what comes next</a></p>
       </div>
     </div>
   </section>
