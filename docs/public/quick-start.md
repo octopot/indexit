@@ -1,6 +1,6 @@
 # Set up indexit with your user
 
-Help the user install indexit v0.5.2, then follow their choice of Apple Notes, Reminders, Voice Memos or Telegram. Telegram uses a user account. Apple Notes and Reminders use Automation on macOS. Go and GitHub credentials are not required for installation from a release.
+Help the user install indexit v0.5.3, then follow their choice of Apple Notes, Reminders, Voice Memos or Telegram. Telegram uses a user account. Apple Notes and Reminders use Automation on macOS. Go and GitHub credentials are not required for installation from a release.
 
 ## Stop and ask if
 
@@ -14,7 +14,7 @@ Help the user install indexit v0.5.2, then follow their choice of Apple Notes, R
 
 ## 1. Check the machine and install
 
-Check `uname -s`, `uname -m`, and whether `indexit` is already available. If it is, run `indexit version` before deciding whether installation is needed. This guide describes v0.5.2; consult the installed command's `--help` if the version differs.
+Check `uname -s`, `uname -m`, and whether `indexit` is already available. If it is, run `indexit version` before deciding whether installation is needed. This guide describes v0.5.3; consult the installed command's `--help` if the version differs.
 
 On macOS with Homebrew:
 
@@ -23,19 +23,19 @@ brew install --formula octolab/tap/indexit
 indexit version
 ```
 
-Homebrew installs the latest release. If the user asks for a specific one, or has no Homebrew, use its archive. For v0.5.2: https://github.com/octopot/indexit/releases/tag/v0.5.2
+Homebrew installs the latest release. If the user asks for a specific one, or has no Homebrew, use its archive. For v0.5.3: https://github.com/octopot/indexit/releases/tag/v0.5.3
 
 Map `Darwin` to `darwin`, `Linux` to `linux`, `x86_64` to `amd64`, and `arm64` or `aarch64` to `arm64`. The four supported archives are:
 
-- `indexit_0.5.2_darwin-arm64.tar.gz`
-- `indexit_0.5.2_darwin-amd64.tar.gz`
-- `indexit_0.5.2_linux-amd64.tar.gz`
-- `indexit_0.5.2_linux-arm64.tar.gz`
+- `indexit_0.5.3_darwin-arm64.tar.gz`
+- `indexit_0.5.3_darwin-amd64.tar.gz`
+- `indexit_0.5.3_linux-amd64.tar.gz`
+- `indexit_0.5.3_linux-arm64.tar.gz`
 
-Download the matching archive and `checksums.txt` from `https://github.com/octopot/indexit/releases/download/v0.5.2/`. Verify the archive's SHA-256 against its entry in `checksums.txt` using `shasum -a 256` on macOS or `sha256sum` on Linux. Stop if they differ. Extract in a temporary directory, then copy the binary into a user-owned directory on PATH. For Linux x86-64, after downloading and verifying:
+Download the matching archive and `checksums.txt` from `https://github.com/octopot/indexit/releases/download/v0.5.3/`. Verify the archive's SHA-256 against its entry in `checksums.txt` using `shasum -a 256` on macOS or `sha256sum` on Linux. Stop if they differ. Extract in a temporary directory, then copy the binary into a user-owned directory on PATH. For Linux x86-64, after downloading and verifying:
 
 ```sh
-tar -xzf indexit_0.5.2_linux-amd64.tar.gz
+tar -xzf indexit_0.5.3_linux-amd64.tar.gz
 mkdir -p "$HOME/.local/bin"
 install -m 755 indexit "$HOME/.local/bin/indexit"
 export PATH="$HOME/.local/bin:$PATH"
@@ -121,7 +121,7 @@ Resolve these paths against the documentation site that served this file (includ
 - `guide/apple/notes/` for browsing folders and exporting notes.
 - `guide/apple/reminders/` for selecting lists and exporting tasks.
 - `guide/apple/memos/` for inspecting recordings and copying audio for transcription.
-- `guide/telegram/authentication/`: phone-code login, account files, and logout.
+- `guide/telegram/authentication/`: QR sign-in, account files, and logout.
 - `guide/telegram/proxy/`: connection setup if Telegram is unreachable.
 - `guide/telegram/explore/`: fx and fzf workflows.
 - `guide/telegram/peers/`: channel descriptions, linked discussion groups, and invite previews.

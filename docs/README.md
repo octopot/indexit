@@ -1,6 +1,6 @@
 # indexit documentation
 
-An English site with a promotional home page, guides and releases for the v0.5.2 feature set, built on the existing Nextra 4 / Next.js stack.
+An English site with a promotional home page, guides and releases for the v0.5.3 feature set, built on the existing Nextra 4 / Next.js stack.
 
 ## Run locally
 
@@ -51,7 +51,8 @@ Static output is written to `docs/dist/`. `SITE_URL` is required; add `BASE_PATH
 | `content/guide/telegram/` | Telegram account setup, workflows, and troubleshooting |
 | `content/guide/apple/` | Apple Notes, Reminders and Voice Memos |
 | `content/changelog/index.mdx` | Release overview |
-| `content/changelog/v0.5.2.md` | Latest release notes |
+| `content/changelog/v0.5.3.md` | Latest release notes |
+| `content/changelog/v0.5.2.md` | Voice Memos release notes |
 | `content/changelog/v0.5.1.md` | Apple Reminders release notes |
 | `content/changelog/v0.5.0.md` | Apple Notes release notes |
 | `content/changelog/v0.4.3.md` | Telegram API layer 237 release notes |
@@ -117,7 +118,7 @@ The docs build stops while the two disagree, the deployment is smoke-tested, and
 
 The CLI implementation is the source of truth: check examples against command help and tests. Closed issues provide context, not a substitute for checking the current code.
 
-The documentation is prepared for v0.5.2. Publish the matching release archives before directing users to its download links. Lead installation instructions with Homebrew and release binaries; keep source builds as an optional contributor workflow. Lead usage examples with direct pipes into fx, jq, or fzf; avoid intermediate JSONL files. Use readable public usernames and Telegram links in commands, keeping numeric UID grammar in the reference. Archive names and supported platforms must match `.goreleaser.yml`. Do not describe planned features as shipped: only the home page names them. Its examples show several sources together, so a note under them says which ones work today, and the list of sources gives the status of each.
+The documentation is prepared for v0.5.3. Publish the matching release archives before directing users to its download links. Lead installation instructions with Homebrew and release binaries; keep source builds as an optional contributor workflow. Lead usage examples with direct pipes into fx, jq, or fzf; avoid intermediate JSONL files. Use readable public usernames and Telegram links in commands, keeping numeric UID grammar in the reference. Archive names and supported platforms must match `.goreleaser.yml`. Do not describe planned features as shipped: only the home page names them. Its examples show several sources together, so a note under them says which ones work today, and the list of sources gives the status of each.
 
 Release notes describe changes to indexit's behavior and Telegram compatibility. Keep documentation, development tools, CI/CD, and repository inventory changes out of the product changelog. A release note describes its release as published, with examples that reproduce on the built binary. Preserve historical release notes when updating the current installation instructions. How to write a note and cut a release: [AGENTS.md](../AGENTS.md#releasing).
 

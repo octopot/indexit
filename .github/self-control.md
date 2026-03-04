@@ -10,8 +10,8 @@ is proven or moved into an issue; a release adds the checks it leaves open
 
 ### Apple exports
 
-- [ ] **Before v0.5.3**, compare a real iPhone export read as ZIP and as
-  extracted XML ([IDX-19](issues/IDX-19.md)). Match catalog counts and check
+- [ ] **Before the first release that ships Apple Health**, compare a real iPhone
+  export read as ZIP and as extracted XML ([IDX-19](issues/IDX-19.md)). Match catalog counts and check
   one familiar measurement, unit, source, timestamp and Markdown output.
   Reproduce any mismatch with synthetic data and fix the reader before
   release. Keep personal exports private.

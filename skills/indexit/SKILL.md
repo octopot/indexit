@@ -12,16 +12,16 @@ description: >-
   an indexit command.
 license: MIT
 compatibility: >-
-  Requires the indexit binary >=0.5.2 <0.6.0 on macOS or Linux. Telegram
+  Requires the indexit binary >=0.5.3 <0.6.0 on macOS or Linux. Telegram
   commands need network access, the user's Telegram API credentials and an
   authorized user session. Reading Apple Notes and Reminders requires macOS
   and Automation permission. Voice Memos needs access to the local Mac
   library or a Finder export. All demos work offline on both platforms.
 metadata:
   author: octopot
-  version: "0.5.2"
+  version: "0.5.3"
   tool: indexit
-  tool-version-range: ">=0.5.2 <0.6.0"
+  tool-version-range: ">=0.5.3 <0.6.0"
 ---
 
 # indexit
@@ -33,7 +33,7 @@ for fictional data on macOS or Linux.
 
 ## 1. Check the binary first
 
-This skill describes indexit `>=0.5.2 <0.6.0`. Before anything else:
+This skill describes indexit `>=0.5.3 <0.6.0`. Before anything else:
 
 1. Run `indexit version`.
 2. Compare the version with that range.

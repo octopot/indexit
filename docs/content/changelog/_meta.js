@@ -1,5 +1,6 @@
 export default {
   index: { title: 'All releases', theme: { toc: false, breadcrumb: false } },
+  'v0.5.3': 'v0.5.3 — Bring your data home.',
   'v0.5.2': 'v0.5.2 — Voice Memos, ready to transcribe.',
   'v0.5.1': 'v0.5.1 — Apple Reminders, list by list.',
   'v0.5.0': 'v0.5.0 — Apple Notes in your terminal.',

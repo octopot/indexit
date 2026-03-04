@@ -15,7 +15,7 @@ brew install --formula octolab/tap/indexit
 indexit version
 ```
 
-For Linux or a manual installation, download a [v0.5.2 release archive](https://github.com/octopot/indexit/releases/tag/v0.5.2) for your platform. Ready-to-run binaries are available for macOS and Linux on `amd64` and `arm64`; Go is not required. See the [installation steps](docs/content/quick-start.mdx#1-install-indexit), including the [official installer](https://install.octolab.org/indexit).
+For Linux or a manual installation, download a [v0.5.3 release archive](https://github.com/octopot/indexit/releases/tag/v0.5.3) for your platform. Ready-to-run binaries are available for macOS and Linux on `amd64` and `arm64`; Go is not required. See the [installation steps](docs/content/quick-start.mdx#1-install-indexit), including the [official installer](https://install.octolab.org/indexit).
 
 ## Quick start
 
@@ -62,6 +62,7 @@ In fx, expand a message, press `/` to search its contents, or `@` to find a fiel
 - [Messages](docs/content/guide/telegram/messages.mdx) — history, date windows, and exact links.
 - [Topics & media](docs/content/guide/telegram/media.mdx) — bring a trip archive home.
 - [Local image service](docs/content/guide/telegram/local-images.mdx) — photographs that keep showing in your notes.
+- [v0.5.3 release notes](docs/content/changelog/v0.5.3.md) — explore the redesigned site and its agent guides.
 - [v0.5.2 release notes](docs/content/changelog/v0.5.2.md) — copy Voice Memos for transcription.
 
 ## Development
