@@ -13,7 +13,7 @@ export async function generateMetadata({ params }) {
   const { title, description } = page.metadata
   const path = pathOf(mdxPath)
   const url = `${siteUrl}${path}`
-  const images = [{ url: `${siteUrl}og.png`, width: 1200, height: 630, alt: 'Lightning in dark clouds. Your life is in the clouds. Bring it home with indexit.' }]
+  const images = [{ url: `${siteUrl}thumb.png`, width: 1200, height: 630, alt: 'Lightning in dark clouds. Your life is in the clouds. Bring it home with indexit.' }]
   return {
     ...page.metadata,
     ...(!path && { title: { absolute: 'indexit: your data from every app, on your own computer' } }),
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }) {
 function structuredData(path, { title, description, date }) {
   const app = {
     '@type': 'SoftwareApplication', '@id': `${siteUrl}#indexit`, name: 'indexit', url: siteUrl,
-    applicationCategory: 'UtilitiesApplication', operatingSystem: 'macOS, Linux', softwareVersion: latest.version,
+    image: `${siteUrl}thumb.png`, applicationCategory: 'UtilitiesApplication', operatingSystem: 'macOS, Linux', softwareVersion: latest.version,
     license: 'https://opensource.org/license/mit', offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
     downloadUrl: `https://github.com/octopot/indexit/releases/tag/${latest.tag}`,
     author: { '@type': 'Organization', name: 'OctoLab', url: 'https://www.octolab.org' },

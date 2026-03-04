@@ -72,7 +72,7 @@ Static output is written to `docs/dist/`. `SITE_URL` is required; add `BASE_PATH
 | `app/globals.css` | Shared colors and type, guides, releases and the footer |
 | `app/layout.jsx` | Site identity and Nextra theme |
 | `app/[[...mdxPath]]/page.jsx` | Page heading, titles, structured data and social metadata |
-| `app/og.png/` | Social preview (see [below](#social-preview-image)) with its fonts |
+| `public/thumb.png` | Shared social preview for the site and Hugs |
 | `public/` | Favicon and illustrations in `images/` |
 
 The public origin in metadata comes from `SITE_URL` (see `site.mjs`); the Pages workflow sets it from the Pages configuration. Internal links use Next.js/Nextra and keep the configured base path.
@@ -101,7 +101,7 @@ Dates come from `date` in the front matter of the release notes, the day the rel
 
 ## Social preview image
 
-`app/og.png/route.jsx` draws the 1200×630 image at build time and takes the version from the latest stable release note. All pages share it. To see it, open `/og.png` on the development server. `sky.jpg` beside it is a still of the storm. The image renderer doesn't read WOFF2, so the font is kept there too, with its license.
+`public/thumb.png` is a version-neutral 1200×630 PNG shared by the site metadata and the Hugs announcement. Keep it at most 2 MiB. The Pages workflow checks the preview and the agent files after every deployment, including its monthly scheduled rebuild.
 
 ## Change the domain
 

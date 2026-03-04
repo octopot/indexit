@@ -300,12 +300,26 @@ async function smokeOnce(site) {
 
   const og = home.text.match(/<meta[^>]+property="og:image"[^>]+content="([^"]+)"/)?.[1]
   if (og) {
-    expect(og.startsWith(site), `og:image ${og} is outside ${site}; SITE_URL is stale, rebuild the site`)
+    expect(og === new URL('thumb.png', site).href, `og:image ${og}, want ${site}thumb.png`)
     const r = await probe(og, { method: 'HEAD' })
     expect(r.status === 200 && r.type.startsWith('image/'), `${og}: ${show(r)}, want an image`)
   } else {
     errors.push(`${site}: no og:image`)
   }
+
+  const resources = [
+    ['index.md', /^text\/markdown/],
+    ['index.json', /^application\/json/],
+    ['llms.txt', /^text\/plain/],
+    ['robots.txt', /^text\/plain/],
+    ['sitemap.xml', /\bxml\b/],
+    ['feed.xml', /\bxml\b/],
+  ]
+  await Promise.all(resources.map(async ([path, type]) => {
+    const url = new URL(path, site).href
+    const r = await probe(url, { method: 'HEAD' })
+    expect(r.status === 200 && type.test(r.type), `${url}: ${show(r)} (${r.type}), want ${type}`)
+  }))
 
   const nested = await probe(new URL('changelog/', site).href)
   expect(nested.status === 200, `${site}changelog/: ${show(nested)}`)

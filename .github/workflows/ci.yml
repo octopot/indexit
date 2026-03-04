@@ -275,7 +275,7 @@ jobs:
           tag: ${{ steps.changelog-note.outputs.tag }}
           catalog-repository: octolab/changelog
           notes-url: https://indexit.octolab.org/changelog/{tag}/
-          thumb: ''
+          thumb: docs/public/thumb.png
       # /hub:check:changelog
       # hub:check:install v1
       - name: Check install

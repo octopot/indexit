@@ -240,7 +240,7 @@ jobs:
           links: ${{ needs.links.outputs.links }}
           token: ${{ steps.catalog.outputs.token }}
           dry-run: ${{ inputs.dry-run || false }}
-          thumb: ''
+          thumb: docs/public/thumb.png
   # /hub:publish:changelog
   # hub:publish:install v1
   install:

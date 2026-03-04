@@ -200,8 +200,7 @@ Then, in the same release commit:
 - `changelog/index.mdx`: a new card `vX.Y.Z · LATEST`; the previous one
   becomes `· STABLE`.
 - `docs/components/home/data.mjs`: a source the release ships becomes `ready`
-  with a link to its guide. The home page and the social preview take the
-  version from `_meta.js` by themselves.
+  with a link to its guide. The home page takes the version from `_meta.js`.
 - The current version in `README.md`, `docs/README.md`, both quick starts
   (archive names included) and all guides under `docs/content/guide/`,
   including catalog tags such as `indexit--vX.Y.Z`. In the content table of
@@ -226,10 +225,9 @@ no prerelease note in it.
 
 ### 2. Social preview image
 
-The build draws `og.png` with the version of the latest stable note, see
-[docs/README.md](docs/README.md#social-preview-image). Open `docs/dist/og.png`
-after the build and check the version and that no text is cut. A prerelease
-doesn't change the image.
+`docs/public/thumb.png` is the shared card for the site and Hugs. Keep it
+version-neutral, 1200×630 and at most 2 MiB. Update it when the site's visual
+identity or slogan changes.
 
 ### 3. Tag annotation
 

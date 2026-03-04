@@ -75,13 +75,23 @@ test('preflight refuses missing App credentials and hands the tap to the token s
 
 // A local site stands in for Pages: smoke must not reach the network, so no
 // repository is set and the default-domain redirect check is skipped.
-test('smoke requires an og:image on the site', async () => {
+test('smoke requires the social preview and the agent files', async () => {
   let og = ''
+  let indexJsonType = 'text/html'
   const server = createServer((req, res) => {
     const html = (status, body) => { res.writeHead(status, { 'content-type': 'text/html' }); res.end(body) }
     if (req.url === '/') return html(200, `<link href="/_next/static/a.css"><script src="/_next/static/b.js"></script>${og}`)
     if (req.url.startsWith('/_next/static/')) { res.writeHead(200); return res.end() }
-    if (req.url === '/og.png') { res.writeHead(200, { 'content-type': 'image/png' }); return res.end() }
+    if (req.url === '/thumb.png') { res.writeHead(200, { 'content-type': 'image/png' }); return res.end() }
+    const resources = {
+      '/index.md': 'text/markdown', '/index.json': indexJsonType,
+      '/llms.txt': 'text/plain', '/robots.txt': 'text/plain',
+      '/sitemap.xml': 'application/xml', '/feed.xml': 'application/rss+xml',
+    }
+    if (Object.hasOwn(resources, req.url)) {
+      res.writeHead(200, { 'content-type': resources[req.url] })
+      return res.end()
+    }
     if (req.url === '/changelog/') return html(200, 'changelog')
     html(404, '<script src="/_next/static/b.js"></script>')
   })
@@ -100,7 +110,11 @@ test('smoke requires an og:image on the site', async () => {
     const missing = await smoke()
     assert.equal(missing.status, 1)
     assert.match(missing.stderr, /no og:image/)
-    og = `<meta property="og:image" content="${site}og.png"/>`
+    og = `<meta property="og:image" content="${site}thumb.png"/>`
+    const wrongType = await smoke()
+    assert.equal(wrongType.status, 1)
+    assert.match(wrongType.stderr, /index\.json/)
+    indexJsonType = 'application/json'
     const present = await smoke()
     assert.equal(present.status, 0, present.stderr)
   } finally {

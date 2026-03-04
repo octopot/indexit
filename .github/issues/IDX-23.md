@@ -46,7 +46,8 @@ The first command lists every page with its Markdown address. The second returns
 - [ ] Guides and releases share the new look in light and dark themes and keep their addresses.
 - [ ] Every page has a Markdown and a JSON version. The site serves `llms.txt`, a sitemap, `robots.txt` and a feed of releases.
 - [ ] Text is readable without JavaScript. The page works from the keyboard and on a phone, and stays still when the system asks for reduced motion.
-- [ ] The social preview takes its version from the latest release note.
+- [ ] The site and Hugs share a version-neutral 1200×630 social preview at `docs/public/thumb.png`.
+- [ ] The scheduled Pages workflow rebuilds and checks the site, including the files for agents.
 
 ## Out of scope
 
