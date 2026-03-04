@@ -72,7 +72,8 @@ Static output is written to `docs/dist/`. `SITE_URL` is required; add `BASE_PATH
 | `app/globals.css` | Shared colors and type, guides, releases and the footer |
 | `app/layout.jsx` | Site identity and Nextra theme |
 | `app/[[...mdxPath]]/page.jsx` | Page heading, titles, structured data and social metadata |
-| `public/` | Favicon, social preview (see [below](#social-preview-image)) and illustrations in `images/` |
+| `app/og.png/` | Social preview (see [below](#social-preview-image)) with its fonts |
+| `public/` | Favicon and illustrations in `images/` |
 
 The public origin in metadata comes from `SITE_URL` (see `site.mjs`); the Pages workflow sets it from the Pages configuration. Internal links use Next.js/Nextra and keep the configured base path.
 
@@ -100,18 +101,7 @@ Dates come from `date` in the front matter of the release notes, the day the rel
 
 ## Social preview image
 
-`public/og.png`, 1733×908, is the social preview of the home page; other pages share a link without an image (`app/[[...mdxPath]]/page.jsx`). On warm, lightly textured off-white paper, it shows the `indexit` wordmark in heavy lowercase ink with an orange dot over the i, the slogan "Your Telegram. Your data.", the monospaced line "Export conversations. Save photos. Build on your data." and the orange version label at the bottom left. On the right, a thin terminal frame holds a prompt and lines of output.
-
-Each release patches only the changed characters of the version label, so the rest of the image stays byte-for-byte as it was: see [AGENTS.md](../AGENTS.md#2-social-preview-image), which also has the diff check. Coordinates are pixels from the top left as (x, y, width, height), right and bottom edges exclusive:
-
-| Part | Geometry |
-| --- | --- |
-| Visible label | (101, 738, 133, 30) |
-| Editing box | (97, 735, 141, 37) |
-| Cell boundaries | x=98, 121, 144, 167, 190, 213, 236: 23 px |
-| Baseline | y=768 |
-| Clean background donor strip | (260, 735, 141, 37) |
-| Label type | monospaced, close to Overpass Mono at about 40 px, weight 450, `#c24819` |
+`app/og.png/route.jsx` draws the 1200×630 image at build time and takes the version from the latest stable release note. All pages share it. To see it, open `/og.png` on the development server. `sky.jpg` beside it is a still of the storm. The image renderer doesn't read WOFF2, so the font is kept there too, with its license.
 
 ## Change the domain
 
@@ -127,7 +117,7 @@ The docs build stops while the two disagree, the deployment is smoke-tested, and
 
 The CLI implementation is the source of truth: check examples against command help and tests. Closed issues provide context, not a substitute for checking the current code.
 
-The documentation is prepared for v0.5.2. Publish the matching release archives before directing users to its download links. Lead installation instructions with Homebrew and release binaries; keep source builds as an optional contributor workflow. Lead usage examples with direct pipes into fx, jq, or fzf; avoid intermediate JSONL files. Use readable public usernames and Telegram links in commands, keeping numeric UID grammar in the reference. Archive names and supported platforms must match `.goreleaser.yml`. Do not describe planned features as shipped.
+The documentation is prepared for v0.5.2. Publish the matching release archives before directing users to its download links. Lead installation instructions with Homebrew and release binaries; keep source builds as an optional contributor workflow. Lead usage examples with direct pipes into fx, jq, or fzf; avoid intermediate JSONL files. Use readable public usernames and Telegram links in commands, keeping numeric UID grammar in the reference. Archive names and supported platforms must match `.goreleaser.yml`. Do not describe planned features as shipped: only the home page names them. Its examples show several sources together, so a note under them says which ones work today, and the list of sources gives the status of each.
 
 Release notes describe changes to indexit's behavior and Telegram compatibility. Keep documentation, development tools, CI/CD, and repository inventory changes out of the product changelog. A release note describes its release as published, with examples that reproduce on the built binary. Preserve historical release notes when updating the current installation instructions. How to write a note and cut a release: [AGENTS.md](../AGENTS.md#releasing).
 

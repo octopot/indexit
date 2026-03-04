@@ -13,12 +13,7 @@ export async function generateMetadata({ params }) {
   const { title, description } = page.metadata
   const path = pathOf(mdxPath)
   const url = `${siteUrl}${path}`
-  const images = path ? [] : [{
-    url: `${siteUrl}og.png`,
-    width: 1733,
-    height: 908,
-    alt: 'indexit — Your Telegram. Your data.',
-  }]
+  const images = [{ url: `${siteUrl}og.png`, width: 1200, height: 630, alt: 'Lightning in dark clouds. Your life is in the clouds. Bring it home with indexit.' }]
   return {
     ...page.metadata,
     ...(!path && { title: { absolute: 'indexit: your data from every app, on your own computer' } }),
@@ -31,7 +26,7 @@ export async function generateMetadata({ params }) {
       },
     },
     openGraph: { title, description, url, siteName: 'indexit', type: 'website', images },
-    twitter: { card: path ? 'summary' : 'summary_large_image', title, description, images },
+    twitter: { card: 'summary_large_image', title, description, images },
   }
 }
 

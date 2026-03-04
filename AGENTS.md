@@ -200,7 +200,8 @@ Then, in the same release commit:
 - `changelog/index.mdx`: a new card `vX.Y.Z · LATEST`; the previous one
   becomes `· STABLE`.
 - `docs/components/home/data.mjs`: a source the release ships becomes `ready`
-  with a link to its guide. The home page takes the version from `_meta.js`.
+  with a link to its guide. The home page and the social preview take the
+  version from `_meta.js` by themselves.
 - The current version in `README.md`, `docs/README.md`, both quick starts
   (archive names included) and all guides under `docs/content/guide/`,
   including catalog tags such as `indexit--vX.Y.Z`. In the content table of
@@ -225,57 +226,10 @@ no prerelease note in it.
 
 ### 2. Social preview image
 
-`docs/public/og.png` shows the version at the bottom left. Patch only the
-changed characters of the label, don't regenerate the image or resize or
-requantize it: work on an untouched RGB copy at native resolution.
-Coordinates are pixels from the top left as (x, y, width, height); the label
-geometry is in [docs/README.md](docs/README.md#social-preview-image).
-
-- The label is monospaced, close to Overpass Mono at about 40 px, weight 450,
-  `#c24819`, on the baseline y=768. Its editing box is (97, 735, 141, 37), six
-  cells of 23 px: the boundaries are x=98, 121, 144, 167, 190, 213, 236.
-- Cover each changed cell with background copied from the clean donor strip
-  (260, 735, 141, 37) at the same rows: for the cell (x, 735, w, 37), copy
-  (260 + x - 97, 735, w, 37). The background is textured; keep unchanged cells.
-- Copy a new glyph from the untouched label when it is there, with its
-  antialiased fringe, shifted by whole cells (two cells are 46 px) at the same
-  y, through a foreground mask that keeps the destination paper. Otherwise
-  draw it at the baseline in the font above, rendered at 4× and downsampled
-  as a patch, after matching an existing `0` or `4` on a scratch crop: the
-  lettering was generated, the font name is an approximation.
-- A longer version extends the editing box by whole cells into the blank
-  space to the right; update the coordinates here and in docs/README.md.
-
-Compare the label at 4× and diff the images: only the editing box may change.
-With Pillow, `before.png` being the untouched original:
-
-```python
-from PIL import Image, ImageChops
-a = Image.open("before.png").convert("RGB")
-b = Image.open("docs/public/og.png").convert("RGB")
-assert a.size == b.size == (1733, 908)
-diff = ImageChops.difference(a, b)
-bounds = diff.getbbox()
-assert bounds is not None, "No version change"
-x0, y0, x1, y1 = bounds
-assert 97 <= x0 < x1 <= 238 and 735 <= y0 < y1 <= 772, bounds
-outside = diff.copy()
-outside.paste((0, 0, 0), (97, 735, 238, 772))
-assert outside.getbbox() is None
-for name, im in [("before", a), ("after", b)]:
-    im.crop((85, 725, 255, 782)).resize((680, 228), Image.Resampling.NEAREST).save(name + "-label-4x.png")
-print("Only the version label changed:", bounds)
-```
-
-Save the result as RGB PNG (`optimize=True, compress_level=9`). The site is
-the only user of this file: the binary does not embed it and
-`indexit service` does not serve it, so there is no second copy to update.
-
-A prerelease doesn't change the image. Regenerate it in full only when the
-wordmark, the slogan, the monospaced line or the brand colors change, then
-measure the label again and update the coordinates here and in
-docs/README.md, and `width`, `height` and `alt` in
-`docs/app/[[...mdxPath]]/page.jsx` if they changed.
+The build draws `og.png` with the version of the latest stable note, see
+[docs/README.md](docs/README.md#social-preview-image). Open `docs/dist/og.png`
+after the build and check the version and that no text is cut. A prerelease
+doesn't change the image.
 
 ### 3. Tag annotation
 
