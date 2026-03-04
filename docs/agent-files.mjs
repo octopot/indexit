@@ -188,10 +188,6 @@ export function writeAgentFiles() {
   }, null, 2) + '\n')
 
   write('llms.txt', llms(listed))
-  checkLinks(
-    { 'llms.txt': llms(listed), ...Object.fromEntries(all.map(page => [`${page.path}index.md`, page.markdown])) },
-    new Set([...readdirSync(out, { recursive: true }), ...all.map(page => page.path)]),
-  )
   write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}sitemap.xml\n`)
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -207,4 +203,9 @@ ${listed.map(page => `  <url><loc>${siteUrl}${page.path}</loc>${page.date ? `<la
 ${releases.map(page => `<item><title>${escape(page.title)}</title><link>${siteUrl}${page.path}</link><guid>${siteUrl}${page.path}</guid><description>${escape(page.description)}</description>${page.date ? `<pubDate>${new Date(page.date).toUTCString()}</pubDate>` : ''}</item>`).join('\n')}
 </channel></rss>
 `)
+
+  checkLinks(
+    { 'llms.txt': llms(listed), ...Object.fromEntries(all.map(page => [`${page.path}index.md`, page.markdown])) },
+    new Set([...readdirSync(out, { recursive: true }), ...all.map(page => page.path)]),
+  )
 }
