@@ -163,7 +163,7 @@ jobs:
           permission-contents: write
       - name: Publish the agent skill
         id: skill
-        uses: octomation/skills-action@v0.3.3
+        uses: octomation/skills-action@v0.4.3
         with:
           tool: indexit
           token: ${{ steps.catalog.outputs.token }}
